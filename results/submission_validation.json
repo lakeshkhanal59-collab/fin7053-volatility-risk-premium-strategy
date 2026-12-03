@@ -19,5 +19,10 @@
     "LOO buy ceiling can underinvest or miss fills",
     "paper cash interest assumed zero"
   ],
-  "clean_install": "Fresh kernels and shared-Anaconda virtual environment; no fully independent reinstall"
+  "clean_install": "Fresh kernels and shared-Anaconda virtual environment; no fully independent reinstall",
+  "presentation_finalizer": "PASS",
+  "final_PPTX_reopened_and_all_22_slides_rendered": true,
+  "study_guide_pages": 4,
+  "security_and_git_history_audit": "PASS",
+  "GitHub_published": false
 }
