@@ -1,0 +1,9 @@
+{
+  "stage": "04_selection_locked",
+  "utc": "2026-11-25T15:48:35.186282+00:00",
+  "details": {
+    "selected_model": "hist_vrp",
+    "sha256": "e73bc90af624001f4f2d5ff012cdfef92f4557904980133673a94650bac93d57",
+    "validation_only": true
+  }
+}

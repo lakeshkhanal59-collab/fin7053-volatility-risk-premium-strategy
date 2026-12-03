@@ -1,0 +1,14 @@
+{
+  "market_rows": 2740,
+  "primary_sessions": 2197,
+  "missing_primary_curve": 0,
+  "monthly_contract_files": 133,
+  "weekly_excluded": true,
+  "contract_expiry_verified_by_last_trade_date": true,
+  "close_signal_excludes_expiring_morning_contract": true,
+  "curve_transitions": 106,
+  "market_duplicate_dates": 0,
+  "missing_vix": 0,
+  "cash_note": "Lagged yield proxy, not total-return Treasury ETF or broker interest.",
+  "calendar_source": "Alpaca official trading calendar; monthly maturity based on next-month third options Friday minus 30 days, holiday-adjusted, checked against actual completed-contract file ending dates."
+}

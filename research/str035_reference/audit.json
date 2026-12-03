@@ -1,0 +1,12 @@
+{
+  "label_check": {
+    "recomputed": 0.014493232998157154,
+    "saved": 0.0144932329981571
+  },
+  "static20_excess_approx": 0.025811357337558904,
+  "static20_excess_engine": 0.0267676595712229,
+  "svxy_beta_numpy": 1.5521584672447677,
+  "hist_vrp_timing_approx_close_to_close": -0.004499105753312258,
+  "contango_share": 0.8274920345926263,
+  "vrp_share": 0.8425312729948492
+}

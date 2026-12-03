@@ -1,0 +1,8 @@
+{
+  "period": "2018-02-01 to2018-02-27",
+  "actual_old_objective_SVXY_return": -0.8948217317487266,
+  "worst_actual_old_objective_day": -0.8300472091085809,
+  "not_in_primary_backtest": true,
+  "not_synthetic_current_objective": true,
+  "reason": "ProShares objective changed effective close 2018-02-27; prior history was -1x, not current -0.5x."
+}

@@ -1,0 +1,42 @@
+{
+  "selected_model": "hist_vrp",
+  "test_metrics": {
+    "days": 476,
+    "total_return": 0.06879017950915789,
+    "CAGR": 0.03584793693951216,
+    "ann_vol": 0.06892462844092183,
+    "ann_excess_mean": -0.0030475843679033353,
+    "Sharpe": -0.04434694547090741,
+    "Sortino": -0.05645395147648271,
+    "Calmar": 0.6337729853613517,
+    "max_drawdown": 0.056562740551450164,
+    "ES95_daily": 0.011710434429502486,
+    "VaR95_daily": 0.00700072744486227,
+    "worst_day": -0.030895531167555057,
+    "worst_month": -0.037867040741860314,
+    "profitable_days": 0.6197478991596639,
+    "avg_gain": 0.0022766567522639683,
+    "avg_loss": -0.0033181587211299404,
+    "longest_underwater_sessions": 127,
+    "drawdown_unrecovered_at_end": true,
+    "avg_exposure": 0.1755581301220937,
+    "time_invested": 0.8781512605042017,
+    "annual_turnover": 2.3153620884095494,
+    "model": "hist_vrp",
+    "period": "test",
+    "total_cost": 325.7655209515613,
+    "trade_count": 427.0,
+    "max_ADV_participation": 0.00040665785460272804
+  },
+  "annualized_excess_mean_bootstrap_95pct": [
+    -0.08269199538539992,
+    0.06729755452506689
+  ],
+  "incremental_BY_p": 1.0,
+  "preliminary_deployment_gate_passed": false,
+  "recommendation": "Do not allocate actual capital on this evidence. Retain the validation-selected rule as a research/paper candidate; statistically robust incremental advantage over simpler short-volatility controls is unproven.",
+  "bootstrap": "1000 circular moving-block resamples, block 22 sessions, fixed seed7053; reflects sample variation, not all model-selection uncertainty.",
+  "holdout_note": "Retrospective historical holdout after validation-only model lock; raw market coverage previously viewed during technical audits.",
+  "cost_delay_stability_gate_passed": false,
+  "capital_allocation_supported": false
+}

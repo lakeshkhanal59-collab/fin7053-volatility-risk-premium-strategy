@@ -1,0 +1,13 @@
+{
+  "original_seven_code_cells_identical": [
+    "02_forecasts_and_signal_diagnostics.ipynb",
+    "05_robustness_stress_and_capacity.ipynb",
+    "01_data_and_contract_audit.ipynb",
+    "04_inference_and_multiple_testing.ipynb",
+    "00_environment_and_design.ipynb",
+    "03_portfolio_backtest_and_selection.ipynb",
+    "06_paper_preview_and_final_audit.ipynb"
+  ],
+  "outputs_cleared_for_privacy_and_data_licensing": true,
+  "fresh_execution_evidence": "results/notebook_execution_audit.json"
+}

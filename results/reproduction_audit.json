@@ -1,0 +1,97 @@
+{
+  "all_ledgers_reproduced": [
+    {
+      "model": "cash",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    },
+    {
+      "model": "SVXY_100",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "SVXY_20",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "vol_target",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "contango",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "hist_vrp",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "ewma_vrp",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "garch_vrp",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "ewma_curve",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "garch_curve",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "stress_only",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "curve_stress",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    },
+    {
+      "model": "ewma_curve_stress",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    },
+    {
+      "model": "garch_curve_stress",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    },
+    {
+      "model": "ewma_dynamic",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    },
+    {
+      "model": "garch_dynamic",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    },
+    {
+      "model": "validation_scaled_passive",
+      "max_wealth_difference": 2.9103830456733704e-11,
+      "passed": true
+    },
+    {
+      "model": "validation_scaled_curve_stress",
+      "max_wealth_difference": 1.4551915228366852e-11,
+      "passed": true
+    }
+  ],
+  "BY_families_reproduced": 3,
+  "selected_HAC_p_reproduced": true,
+  "network_required": false
+}

@@ -1,0 +1,19 @@
+{
+  "repairs": [
+    {
+      "ex_date_us": "2016-03-18",
+      "USD": 1.0496,
+      "source": "https://www.ssga.com/au/en_gb/individual/etfs/state-street-spdr-sp-500-etf-spy",
+      "precision": "Issuer rounds USD to five decimals; at most a few millionths of one dollar per share."
+    },
+    {
+      "ex_date_us": "2018-06-15",
+      "USD": 1.24557,
+      "source": "https://www.ssga.com/au/en_gb/individual/etfs/state-street-spdr-sp-500-etf-spy",
+      "precision": "Issuer rounds USD to five decimals; at most a few millionths of one dollar per share."
+    }
+  ],
+  "quarterly_count": 43,
+  "rule": "Close-to-close total return=(close+ex-date dividend)/previous close; dividend receivable recognized on ex-date for total-return benchmark, reinvested at close. Not actual cash paid on ex-date. Forecast uses log of the same return to remove mechanical dividend gaps.",
+  "audited": "One distribution per quarter 2016Q1\u20132026Q3; issuer table and Alpaca records reconciled; not independently certified accounting."
+}

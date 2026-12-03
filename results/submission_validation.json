@@ -1,0 +1,23 @@
+{
+  "slides": 22,
+  "core_slides": 12,
+  "appendices": 10,
+  "native_table_values_and_notes_match_source": true,
+  "core_speaker_note_words": 1071,
+  "planned_core_seconds": 555,
+  "timing_is_estimated_not_measured": true,
+  "original_lock_unchanged": true,
+  "original_ledgers_reproduced": 18,
+  "notebooks_executed": 8,
+  "supplementary_tables_reproduced": 9,
+  "tests": 17,
+  "paper_orders_submitted": 0,
+  "actual_order_acceptance_and_fills": "not tested",
+  "reconstruction_requires_authorized_data": true,
+  "operational_differences": [
+    "whole-share opening orders",
+    "LOO buy ceiling can underinvest or miss fills",
+    "paper cash interest assumed zero"
+  ],
+  "clean_install": "Fresh kernels and shared-Anaconda virtual environment; no fully independent reinstall"
+}

@@ -1,0 +1,17 @@
+{
+  "not_distributed": [
+    "raw and cleaned vendor market panels",
+    "opening quote observations",
+    "daily price-containing backtest ledgers",
+    "price-containing ledger examples",
+    "Cboe transition settlement prices and slope"
+  ],
+  "included": [
+    "aggregate research performance and inference",
+    "contract-date/expiry metadata",
+    "sanitized read-only paper evidence"
+  ],
+  "original_archives_unchanged": true,
+  "public_notebook_outputs_cleared": true,
+  "local_prepublication_history_reinitialized": "Only newly created preparation commits were replaced before publication to exclude vendor price examples from every reachable commit. No earlier user history existed."
+}

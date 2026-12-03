@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-25T15:49:23.032113+00:00",
+  "before_holdout_evaluation": true,
+  "changes": [
+    "Cost calibration clarified to equal-date mean of daily p75 full spreads before halving; robust to quote-intensity imbalance. Baseline is 5bps plus impact.",
+    "Risk matching for confirmatory family B scales the higher-validation-volatility leg down, so both legs target the lower validation volatility without borrowing. Both scaled targets are rerun through the same holdings/cost ledger; costs are not approximated by linearly mixing net returns.",
+    "Candidate selection remains unchanged. Risk scales use validation returns only. No final-test strategy results inspected."
+  ],
+  "rationale": "Correct symmetric risk matching and ledger-consistent transaction costs.",
+  "original_lock_sha256": "31636094cf7b66035992f7e686edcd9fc6f78bddeb3fee478b357e533e188c38"
+}

@@ -1,0 +1,10 @@
+SVXY_allocation,instant_SVXY_loss,instant_portfolio_loss,interpretation
+0.1,0.3,0.03,No gap exit assumed; cash unchanged.
+0.1,0.5,0.05,No gap exit assumed; cash unchanged.
+0.1,0.8,0.08000000000000002,No gap exit assumed; cash unchanged.
+0.2,0.3,0.06,No gap exit assumed; cash unchanged.
+0.2,0.5,0.1,No gap exit assumed; cash unchanged.
+0.2,0.8,0.16000000000000003,No gap exit assumed; cash unchanged.
+0.3,0.3,0.09,No gap exit assumed; cash unchanged.
+0.3,0.5,0.15,No gap exit assumed; cash unchanged.
+0.3,0.8,0.24,No gap exit assumed; cash unchanged.

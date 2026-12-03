@@ -1,0 +1,5 @@
+period,model_vs_hist,mean,t,p,n,interpretation
+development,ewma,-0.09654537718302877,-1.1466117332069579,0.25154212502659645,1199,Negative mean means lower QLIKE than historical forecast; HAC accounts for overlap.
+development,garch,-0.2598361604645798,-2.198115582542556,0.027940870351997563,1199,Negative mean means lower QLIKE than historical forecast; HAC accounts for overlap.
+validation,ewma,-0.09911690318224348,-1.4358435545168702,0.15104686313584254,481,Negative mean means lower QLIKE than historical forecast; HAC accounts for overlap.
+validation,garch,-0.1175507479576042,-1.0949350209717184,0.2735451049273053,481,Negative mean means lower QLIKE than historical forecast; HAC accounts for overlap.

@@ -1,0 +1,9 @@
+{
+  "stage": "01_data_verified",
+  "utc": "2026-11-25T15:45:49.404044+00:00",
+  "details": {
+    "market_rows": 2740,
+    "curve_rows": 2197,
+    "contracts": 133
+  }
+}

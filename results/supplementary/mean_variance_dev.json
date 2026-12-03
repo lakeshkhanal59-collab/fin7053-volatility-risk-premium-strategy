@@ -1,0 +1,30 @@
+{
+  "sample": "development 2018-03-01..2022-12-31 only",
+  "ann_excess_mean": {
+    "SPY": 0.0981274539842769,
+    "SVXY": 0.10293228322815166
+  },
+  "ann_vol": {
+    "SPY": 0.2114972360640704,
+    "SVXY": 0.3895626466922315
+  },
+  "correlation_SPY_SVXY": 0.7769666376564989,
+  "tangency_long_only_SVXY_share_of_risky": 0.0,
+  "tangency_Sharpe": 0.46396565652777816,
+  "min_variance_unconstrained_risky_weights_SPY_SVXY": [
+    1.2816898276506272,
+    -0.281689827650627
+  ],
+  "min_variance_long_only_risky_weights_SPY_SVXY": [
+    1.0,
+    0.0
+  ],
+  "bootstrap_SVXY_share_p5_p50_p95": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "bootstrap_share_of_draws_at_0": 0.647,
+  "bootstrap_share_of_draws_at_100pct": 0.121,
+  "note": "Week 2/3 illustration of mean-variance and estimation error. Not used to set the 20% cap or select any rule."
+}

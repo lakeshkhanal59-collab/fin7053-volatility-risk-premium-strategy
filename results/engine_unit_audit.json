@@ -1,0 +1,8 @@
+{
+  "entry_gap_not_credited": true,
+  "split_no_artificial_return": true,
+  "exit_preserves_overnight_move": true,
+  "cash_only_no_trading_cost": true,
+  "costs_and_nonnegative_cash": true,
+  "synthetic_fixtures_only": true
+}

@@ -1,0 +1,19 @@
+{
+  "sample": "2018-03-01..cutoff (current -0.5x objective)",
+  "share_days_contango_F2_gt_F1": 0.8274920345926263,
+  "mean_slope_F2_over_F1_minus_1": 0.05366461436616567,
+  "median_slope": 0.0585811457587148,
+  "regression": "SVXY daily return = a + b * dlog(spot VIX)",
+  "n": 2196,
+  "intercept_daily": 0.0006579304755777887,
+  "intercept_annualized_x252": 0.16579847984560275,
+  "intercept_HAC_t": 2.7637176248590833,
+  "beta_dlogVIX": -0.2655591949499084,
+  "beta_HAC_t": -27.97118604464177,
+  "R2": 0.8196143874193851,
+  "mean_SVXY_daily_return_annualized_x252": 0.1571080551048763,
+  "SVXY_CAGR": 0.08817944781758902,
+  "interpretation": "Intercept = average SVXY return on a day spot VIX is unchanged (roll-down/carry proxy). Slope = sensitivity to spot VIX moves. Approximate decomposition, not an index replication.",
+  "mean_next_day_SVXY_when_contango_annualized": 0.09838552715535342,
+  "mean_next_day_SVXY_when_backwardation_annualized": 0.461755387559448
+}

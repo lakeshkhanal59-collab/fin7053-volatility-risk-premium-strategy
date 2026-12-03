@@ -1,0 +1,39 @@
+week,concept,PDF_page,explanation,project_application,decision
+1,Algorithmic trading and systematic rules,4,Repeatable data-driven orders,Registered gates and reproducible scripts,Used
+1,Limit order book and order types,14-15,Bids/asks and execution choices,SIP quote costs; next-open execution assumptions,Used
+1,Exchanges and liquidity providers,16-19,Different venues and execution sources,Distinguish consolidated SIP from IEX-only quotes,Used
+1,Alpaca paper API,22-24,Authenticate and place simulated orders,"Prospective guarded preview and mocked submission, zero actual orders",Modified
+1,Sources of excess returns,38-43,"Risk/liquidity premia, flows and information","Economic thesis is insurance compensation, not arbitrage",Used
+1,CAPM alpha and beta,45,Regress excess returns on market excess returns,HAC market attribution and nonlinear downside proxy,Used
+1,Market neutrality,46,Zero market beta requires explicit hedging,No neutrality claim for unhedged SVXY sleeve,"Discussed, not imposed"
+2,Factor models,5,Common exposures explain returns,Market/downside attribution; FF5 plus momentum supplementary regressions,Used in supplementary diagnostics
+2,Standard deviation,7,Dispersion of returns,"Volatility estimates, sizing and risk measures",Used
+2,Skewness,8,Asymmetric distributions affect tail risk,"Report skewness, ES and jump scenarios",Used
+2,High-water mark and maximum drawdown,9-10,Largest fall from prior wealth peak,"Daily drawdown, recovery and validation eligibility",Used
+2,Sharpe and information ratio,12-14,Risk-adjusted total/active returns,Excess Sharpe plus risk-matched differences; IR concept discussed,Used
+2,Capacity,15,Liquidity and turnover constrain size,ADV participation and AUM scenarios,Used
+2,Portfolio variance/covariance,18-25,Exposure and correlation determine portfolio risk,Risk-matched controls and constrained SVXY/cash sizing,Used
+2,Mean-variance and minimum variance,27-31,Optimization depends on uncertain parameters,Original one-sleeve cap plus supplementary constrained risky-mix optimization,Supplementary diagnostic
+2,Corporate action adjustments,33-35,Split handling prevents false returns,Raw-price split ledger and dividend repairs,Used
+2,Scheduled rebalancing,36,Compare holdings with target weights,Next-session daily rebalance and weekly sensitivity,Used
+3,Estimation uncertainty,4-8,Noisy inputs can create unstable weights,"Simple baseline, constrained sizing and forecast diagnostics",Used
+3,Convex constraints and position limits,11-20,Constraints limit leverage and concentration,"Analytical 0-20% cap, no borrowing, ADV screen",Used without optimizer
+3,CVXPY,22-24,Model convex optimization problems,Not needed for bounded single-sleeve formula,Omitted with rationale
+3,Regularization,26-28,Restrict complexity and extreme solutions,"Fixed model registry, caps and simplicity selection",Used conceptually
+3,130/30 and 120/20 portfolios,29-33,Long-short leverage structures,No short or leveraged portfolio extensions,Omitted with rationale
+3,Survivorship and look-ahead bias,35-39,Current universes and future data distort tests,No equity-universe selection; delayed signals and timestamp audit,Used
+3,Return cleaning and skip-day exercise,40,Bad observations and timing alter results,"Corporate actions, ledger tests and extra-session sensitivity",Used
+4,Selection bias and data snooping,3-5,Cherry-picking tests inflates performance,All 13 models retained; pre-holdout lock and no reselection,Used
+4,Bonferroni,6-7,Control family-wise error,Complementary adjusted p-values in test workbook,Used
+4,Benjamini-Hochberg,8-9,Control false discovery rate under assumptions,BH reported for all three registered families,Used
+4,Benjamini-Yekutieli,10-11,More conservative dependence-aware FDR,"Primary BY5%, with1%/10% sensitivity",Used
+4,Signal selection and economic significance,14,Combine significance and economic criteria,No capital despite some model-dependent alpha,Used
+4,Walk-forward validation,17-22,"Train sequentially, evaluate later windows","Monthly rolling GARCH, chronological splits, yearly fixed-rule slices","Used, no grid optimization"
+4,Transaction costs and impact,27-32,"Spreads, commissions and nonlinear impact matter",Quote-calibrated costs and illustrative size/ADV impact,Used
+5,Optimal liquidation/dynamic programming,2-8,Balance inventory risk against trading costs,Large-AUM execution discussion; not implemented for small sleeve,"Discussed, not fitted"
+5,"VWAP, POV and TWAP",10-16,Schedule orders through time/liquidity,"POV/ADV screen for large orders, open-fill baseline",Discussed
+5,Implementation shortfall and VWAP slippage,22-24,Compare fills with decision/market benchmark,Adverse cost from opening reference; no observed fills or false IS claim,Used as framework
+5,"Stat-arb, pairs and cointegration",26-40,Relationships may support mean-reverting spreads,Not a pairs trade; no risk-free arbitrage claim,Omitted with rationale
+5,AR(1) and z-score rules,42-46,Mean reversion and threshold trading,No assumption SVXY price mean reverts; fixed stress rules instead,Omitted with rationale
+Extension,EWMA and GARCH,Not in supplied lectures,Conditional variance forecasting,Added for volatility thesis; explicitly not claimed as class content,Used
+Extension,"QLIKE, HAC and block bootstrap",Not in supplied lectures,Evaluate noisy/overlapping targets and dependent returns,Added statistical support with cited sources,Used

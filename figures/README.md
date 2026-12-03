@@ -1,0 +1,1 @@
+The final PowerPoint contains two editable native charts. Their aggregate chart inputs are in presentation/slides.json. Dense daily vendor price and volatility panels are not redistributed. Recreate diagnostics with authorized inputs and src/supplementary.py.

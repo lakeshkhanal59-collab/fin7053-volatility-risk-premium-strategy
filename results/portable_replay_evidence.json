@@ -1,0 +1,9 @@
+{
+  "restored_original_data_and_ledgers_files": 187,
+  "original_archive_SHA_verified": true,
+  "replayed_ledgers": 18,
+  "all_passed": true,
+  "environment": "New Python3.13 virtual environment sharing verified Anaconda site packages, arch supplied from verified target",
+  "fully_isolated_reinstall": false,
+  "synthetic_tests_passed": 17
+}

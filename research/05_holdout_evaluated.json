@@ -1,0 +1,9 @@
+{
+  "stage": "05_holdout_evaluated",
+  "utc": "2026-11-25T15:49:51.008061+00:00",
+  "details": {
+    "selected_model": "hist_vrp",
+    "once_only": true,
+    "BY_incremental_p": 1.0
+  }
+}

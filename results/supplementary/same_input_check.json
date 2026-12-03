@@ -1,0 +1,22 @@
+{
+  "max_wealth_diff_vs_v0_ledgers": {
+    "vol_target": 2.9103830456733704e-11,
+    "contango": 2.9103830456733704e-11,
+    "hist_vrp": 2.9103830456733704e-11,
+    "ewma_vrp": 2.9103830456733704e-11,
+    "garch_vrp": 2.9103830456733704e-11,
+    "ewma_curve": 2.9103830456733704e-11,
+    "garch_curve": 2.9103830456733704e-11,
+    "stress_only": 2.9103830456733704e-11,
+    "curve_stress": 1.4551915228366852e-11,
+    "ewma_curve_stress": 1.4551915228366852e-11,
+    "garch_curve_stress": 1.4551915228366852e-11,
+    "ewma_dynamic": 1.4551915228366852e-11,
+    "garch_dynamic": 1.4551915228366852e-11,
+    "SVXY_20": 2.9103830456733704e-11,
+    "cash": 1.4551915228366852e-11
+  },
+  "cost_bps": 5.0,
+  "lag": 1,
+  "cash": "lagged DGS3MO proxy"
+}

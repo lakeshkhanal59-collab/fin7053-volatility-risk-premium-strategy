@@ -1,0 +1,10 @@
+{
+  "mode": "DRY_RUN_ONLY",
+  "signal_date": "2026-11-24",
+  "model": "hist_vrp",
+  "target_weight": 0.0,
+  "status": "OUTSIDE_PREOPEN_WINDOW_NO_ORDERS",
+  "orders_submitted": 0,
+  "paper_endpoint_verified": true,
+  "snapshot_and_public_source_freshness_verified": true
+}

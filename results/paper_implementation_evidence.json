@@ -1,0 +1,20 @@
+{
+  "paper_only": true,
+  "orders_submitted": 0,
+  "order_POST_executed": false,
+  "unattended_enabled": false,
+  "authentication": "PASS",
+  "account_active": true,
+  "broker_clock_date": "2026-12-03",
+  "SPY_tradable": true,
+  "SVXY_tradable": true,
+  "preview": "PASS",
+  "signal_date": "2026-12-02",
+  "target_weight": 0.0,
+  "eligible_window": true,
+  "data_checks": {
+    "SPY_SVXY_SIP_complete": true,
+    "SPY_corporate_action_crosscheck": true,
+    "VIX_same_session": true
+  }
+}

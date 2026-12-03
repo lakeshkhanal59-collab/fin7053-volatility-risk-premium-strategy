@@ -1,0 +1,27 @@
+{
+  "utc": "2026-11-25T16:25:19.974778+00:00",
+  "status": "PASS",
+  "xlsx_sheets": 23,
+  "presentation_slides": 16,
+  "presentation_core_slides": 10,
+  "presentation_appendix_slides": 6,
+  "presentation_structural_gate": "PASS",
+  "presentation_layout_warnings": 0,
+  "native_charts": 2,
+  "native_tables": 6,
+  "native_office_application_open_tested": false,
+  "all_final_slide_previews_rendered": true,
+  "executed_notebooks": 7,
+  "data_manifest_files": 6,
+  "research_and_selection_locks_unchanged": true,
+  "full_offline_numerical_replay": "PASS",
+  "secret_scan": "PASS",
+  "orders_submitted": 0,
+  "recommendation": "No actual-capital allocation supported",
+  "limitations": [
+    "Paper preview only; no order submission or continuous operation.",
+    "GitHub-ready source prepared, not published.",
+    "Cash yield and impact are modeling assumptions.",
+    "Retrospective chronological holdout disclosed."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "F1_change_Feb2_to_Feb5": 1.1264000000000003,
+  "F2_change_Feb2_to_Feb5": 0.8681135225375627,
+  "SVXY_old_minus1x_Feb2close_to_Feb6close": -0.8842115220887333,
+  "SVXY_old_Feb_month_return": -0.8948217317487266,
+  "scaled_current_minus0p5x_one_day_loss_range": [
+    -0.43405676126878134,
+    -0.5632000000000001
+  ],
+  "note": "Old objective was -1x the daily short-term VIX futures index; ProShares cut it to -0.5x effective 2018-02-28 (references.csv R1). Scaled loss uses -0.5 x the front-two VX settlement change (constant-maturity index lies between). Sample excluded from v0 primary backtest. Descriptive only.",
+  "portfolio_loss_at_20pct_range": [
+    -0.08681135225375627,
+    -0.11264000000000003
+  ]
+}

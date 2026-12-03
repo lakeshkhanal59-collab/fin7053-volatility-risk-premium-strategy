@@ -1,0 +1,11 @@
+{
+  "one_way_base_bps": 5.0,
+  "mean_daily_p75_full_spread_bps": 4.365298137171043,
+  "sample_days": 21,
+  "valid_quotes": 236704,
+  "period_end": "2022-12-31",
+  "feed": "sip",
+  "window_ET": "09:30\u201309:35",
+  "formula": "max(5bps, equal-date mean p75 full spread / 2 + 2bps execution buffer), plus separately modeled ADV-based impact. Pre-lock pooled p75 clarified to equal-date averaging before any return ranking; avoids quote-intensity weighting.",
+  "limitation": "Historical top-of-book quotes cannot guarantee achievable fills or depth. Filter does not fully interpret all quote condition codes. No causal impact calibration. Sampling is quarterly plus one stress day, not every historical execution."
+}

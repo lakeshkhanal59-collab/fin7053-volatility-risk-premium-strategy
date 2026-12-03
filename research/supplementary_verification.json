@@ -1,0 +1,150 @@
+{
+  "supplementary_tables_reproduced": [
+    {
+      "file": "factor_attribution.csv",
+      "max_numeric_difference": 3.339550858072471e-13,
+      "same_shape": true
+    },
+    {
+      "file": "theoretical_vrp_series.csv",
+      "max_numeric_difference": 0.0,
+      "same_shape": true
+    },
+    {
+      "file": "crash_exposure.csv",
+      "max_numeric_difference": 0.0,
+      "same_shape": true
+    },
+    {
+      "file": "mv_bootstrap_draws.csv",
+      "max_numeric_difference": 0.0,
+      "same_shape": true
+    },
+    {
+      "file": "feb2018_gate_states.csv",
+      "max_numeric_difference": 0.0,
+      "same_shape": true
+    },
+    {
+      "file": "static_selected_cash_same_inputs.csv",
+      "max_numeric_difference": 2.220446049250313e-16,
+      "same_shape": true
+    },
+    {
+      "file": "static_vs_timing.csv",
+      "max_numeric_difference": 1.1435297153639112e-14,
+      "same_shape": true
+    },
+    {
+      "file": "theoretical_vrp.csv",
+      "max_numeric_difference": 7.549516567451064e-15,
+      "same_shape": true
+    },
+    {
+      "file": "feb2018_rules.csv",
+      "max_numeric_difference": 2.0816681711721685e-16,
+      "same_shape": true
+    }
+  ],
+  "independent_CAPM": [
+    {
+      "portfolio": "selected_hist_vrp",
+      "annual_arithmetic_alpha": -0.017008018442349122,
+      "beta": 0.26338198014712616,
+      "HAC_t": -1.1333646848819912
+    },
+    {
+      "portfolio": "static_20pct_SVXY",
+      "annual_arithmetic_alpha": -0.009619490752438994,
+      "beta": 0.3118253881364551,
+      "HAC_t": -0.6890661973139907
+    },
+    {
+      "portfolio": "SVXY_100pct",
+      "annual_arithmetic_alpha": -0.04569555975278805,
+      "beta": 1.550978192603896,
+      "HAC_t": -0.6549726673210943
+    }
+  ],
+  "vol_gap": {
+    "n": 2718,
+    "frequency_positive": 0.8425312729948492,
+    "mean_vol_points": 3.8148227988624863,
+    "mean_variance_gap": 0.008634252811585391,
+    "HAC_t_variance": 2.125556579027816
+  },
+  "source_text_review": [
+    {
+      "source": "project_new_(1)(2)_extracted.txt",
+      "characters": 2786,
+      "sha256": "000231902c2eb57add4dc8c886a4b83c71e3f5c8b2629935f17879f2fe30aefc"
+    },
+    {
+      "source": "week1-complete_(2)(1)_extracted.txt",
+      "characters": 14814,
+      "sha256": "831eae006fb0fb1100ceadc4036bd8df39db32336e818ac5dc73cdd6d76950df"
+    },
+    {
+      "source": "week2(2)_extracted.txt",
+      "characters": 12654,
+      "sha256": "5791d1297687d3e887b3cdb243307f9b55172442e0476cc33ff94ed028663aeb"
+    },
+    {
+      "source": "week3(2)_extracted.txt",
+      "characters": 13131,
+      "sha256": "0a63af41ad4efd4e3353c65b1db8b92bba84bd2d96f5dcb955e508766c0587ee"
+    },
+    {
+      "source": "week4(3)_extracted.txt",
+      "characters": 11033,
+      "sha256": "11b766e0fed1c030af17c02ce387eaff7c421511fcf2784570b229007f6611ed"
+    },
+    {
+      "source": "week5(1)_extracted.txt",
+      "characters": 15004,
+      "sha256": "b433df178371660aea38d3fa674b41e181a4e0d032984b0b92fbae1d50a24ddf"
+    }
+  ],
+  "limitations": [
+    "Volatility-gap frequency is not a variance-swap return or proof of a tradable premium.",
+    "FF and CAPM use different available dates and risk-free conventions; compare within models.",
+    "Constant dVIX regression intercept is a conditional projection, not identified futures roll carry.",
+    "February 2018 half-F1/F2 shocks are crude scenarios, not replicated current-index losses.",
+    "Mean-variance risky weights are not an allocation among three assets; cash has no unique minimum-variance solution without a return constraint.",
+    "Exposure matches use ex-post period-average target weights; no independently investable holdout claim."
+  ],
+  "independent_FF5_momentum": [
+    {
+      "portfolio": "selected_hist_vrp",
+      "n": 2158,
+      "sample_end": "2026-09-30",
+      "alpha": -0.013225751395315372,
+      "HAC_t": -0.8809895953727825
+    },
+    {
+      "portfolio": "static_20pct_SVXY",
+      "n": 2158,
+      "sample_end": "2026-09-30",
+      "alpha": -0.005765705175223751,
+      "HAC_t": -0.40932533888711276
+    },
+    {
+      "portfolio": "SVXY_100pct",
+      "n": 2158,
+      "sample_end": "2026-09-30",
+      "alpha": -0.026229889254171794,
+      "HAC_t": -0.3738684891742417
+    }
+  ],
+  "mean_variance_correction": {
+    "STR035_unconstrained_weights": [
+      1.2816898276506272,
+      -0.281689827650627
+    ],
+    "long_only_risky_weights": [
+      1.0,
+      0.0
+    ],
+    "cash_min_variance_requires_return_constraint": true
+  }
+}

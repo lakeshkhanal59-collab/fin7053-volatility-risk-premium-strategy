@@ -1,0 +1,381 @@
+{
+  "vrp_share_days": "84%",
+  "vrp_gap_mean": "3.8",
+  "vrp_gap_median": "4.7",
+  "vrp_mean_vix": "18.5",
+  "vrp_mean_rv": "14.7",
+  "vrp_hac_t": "2.1",
+  "vrp_worst": "-65",
+  "vrp_worst_date": "2020-02-19",
+  "contango_share": "83%",
+  "slope_mean": "5.4%",
+  "carry_intercept": "16.6%",
+  "carry_t": "2.8",
+  "vix_beta": "-0.27",
+  "vix_R2": "0.82",
+  "svxy_cagr": "8.8%",
+  "next_contango": "10%",
+  "next_backw": "46%",
+  "SVXY_20_development": {
+    "CAGR": "3.25%",
+    "excess": "2.2%",
+    "Sharpe": "0.28",
+    "maxDD": "16.5%",
+    "cost": "$190"
+  },
+  "SVXY_20_validation": {
+    "CAGR": "11.35%",
+    "excess": "5.7%",
+    "Sharpe": "0.83",
+    "maxDD": "8.2%",
+    "cost": "$78"
+  },
+  "SVXY_20_test": {
+    "CAGR": "4.57%",
+    "excess": "0.7%",
+    "Sharpe": "0.09",
+    "maxDD": "7.3%",
+    "cost": "$86"
+  },
+  "SVXY_20_full": {
+    "CAGR": "5.33%",
+    "excess": "2.7%",
+    "Sharpe": "0.36",
+    "maxDD": "16.5%",
+    "cost": "$354"
+  },
+  "hist_vrp_development": {
+    "CAGR": "1.61%",
+    "excess": "0.6%",
+    "Sharpe": "0.08",
+    "maxDD": "14.4%",
+    "cost": "$871"
+  },
+  "hist_vrp_validation": {
+    "CAGR": "10.50%",
+    "excess": "4.9%",
+    "Sharpe": "0.75",
+    "maxDD": "8.2%",
+    "cost": "$203"
+  },
+  "hist_vrp_test": {
+    "CAGR": "3.58%",
+    "excess": "-0.3%",
+    "Sharpe": "-0.04",
+    "maxDD": "5.7%",
+    "cost": "$326"
+  },
+  "hist_vrp_full": {
+    "CAGR": "4.01%",
+    "excess": "1.4%",
+    "Sharpe": "0.20",
+    "maxDD": "14.4%",
+    "cost": "$1,401"
+  },
+  "cash_development": {
+    "CAGR": "1.31%",
+    "excess": "-0.0%",
+    "Sharpe": "0.00",
+    "maxDD": "0.0%",
+    "cost": "$0"
+  },
+  "cash_validation": {
+    "CAGR": "5.40%",
+    "excess": "0.0%",
+    "Sharpe": "0.00",
+    "maxDD": "0.0%",
+    "cost": "$0"
+  },
+  "cash_test": {
+    "CAGR": "4.15%",
+    "excess": "0.0%",
+    "Sharpe": "0.00",
+    "maxDD": "0.0%",
+    "cost": "$0"
+  },
+  "cash_full": {
+    "CAGR": "2.84%",
+    "excess": "-0.0%",
+    "Sharpe": "0.00",
+    "maxDD": "0.0%",
+    "cost": "$0"
+  },
+  "SVXY_20_end_wealth": "$157k",
+  "hist_vrp_end_wealth": "$141k",
+  "cash_end_wealth": "$128k",
+  "timing_negative_by_period": {
+    "development": 12,
+    "full": 13,
+    "test": 13,
+    "validation": 13
+  },
+  "timing_min_BH_by_period": {
+    "development": "0.76",
+    "full": "0.34",
+    "test": "0.76",
+    "validation": "0.33"
+  },
+  "timing_min_BY_by_period": {
+    "development": "1.00",
+    "full": "1.00",
+    "test": "1.00",
+    "validation": "1.00"
+  },
+  "timing_min_Bonf_by_period": {
+    "development": "1.00",
+    "full": "0.34",
+    "test": "1.00",
+    "validation": "0.37"
+  },
+  "timing_full_range": [
+    "-2.3%",
+    "-0.2%"
+  ],
+  "timing_selected_full": "-0.9%",
+  "timing_selected_full_t": "-1.09",
+  "timing_selected_full_p": "0.277",
+  "timing_family_full": {
+    "BH": 0,
+    "BY": 0,
+    "Bonf": 0
+  },
+  "vs20_selected_full": "-1.3%",
+  "vs20_selected_full_t": "-1.45",
+  "timing_by_period_selected": {
+    "development": [
+      "-1.2%",
+      "-0.94"
+    ],
+    "full": [
+      "-0.9%",
+      "-1.09"
+    ],
+    "test": [
+      "-0.9%",
+      "-0.61"
+    ],
+    "validation": [
+      "-0.4%",
+      "-0.30"
+    ]
+  },
+  "fa_SVXY_100pct": {
+    "capm_alpha": "-4.6%",
+    "capm_t": "-0.65",
+    "capm_beta": "1.55",
+    "capm_R2": "0.60",
+    "ff_alpha": "-2.6%",
+    "ff_t": "-0.37",
+    "ff_mkt": "1.47",
+    "ff_R2": "0.61",
+    "v_alpha": "11.6%",
+    "v_t": "2.01",
+    "v_dvix": "-0.84",
+    "v_mkt": "0.34",
+    "v_R2": "0.80",
+    "down_alpha": "106.3%",
+    "down_t": "10.26",
+    "down_b": "1.11"
+  },
+  "fa_static_20pct_SVXY": {
+    "capm_alpha": "-1.0%",
+    "capm_t": "-0.69",
+    "capm_beta": "0.31",
+    "capm_R2": "0.61",
+    "ff_alpha": "-0.6%",
+    "ff_t": "-0.41",
+    "ff_mkt": "0.30",
+    "ff_R2": "0.61",
+    "v_alpha": "2.2%",
+    "v_t": "1.93",
+    "v_dvix": "-0.17",
+    "v_mkt": "0.07",
+    "v_R2": "0.80",
+    "down_alpha": "21.6%",
+    "down_t": "10.51",
+    "down_b": "0.23"
+  },
+  "fa_selected_hist_vrp": {
+    "capm_alpha": "-1.7%",
+    "capm_t": "-1.13",
+    "capm_beta": "0.26",
+    "capm_R2": "0.50",
+    "ff_alpha": "-1.3%",
+    "ff_t": "-0.88",
+    "ff_mkt": "0.25",
+    "ff_R2": "0.51",
+    "v_alpha": "1.3%",
+    "v_t": "0.93",
+    "v_dvix": "-0.15",
+    "v_mkt": "0.04",
+    "v_R2": "0.70",
+    "down_alpha": "19.7%",
+    "down_t": "8.35",
+    "down_b": "0.22"
+  },
+  "ff_end": "2026-09-30",
+  "feb": {
+    "F1": "113%",
+    "F2": "87%",
+    "svxy2d": "-88%",
+    "svxy_month": "-89%",
+    "scaled_svxy": [
+      "-43%",
+      "-56%"
+    ],
+    "scaled_port": [
+      "-9%",
+      "-11%"
+    ],
+    "static": "-18.8%",
+    "hist_vrp": "-18.0%",
+    "contango": "-3.0%",
+    "stress_only": "-0.1%",
+    "curve_stress": "0.0%",
+    "hist_vrp_w_feb6": "15%"
+  },
+  "crash": {
+    "Apr_2025": {
+      "day": "2025-04-03",
+      "svxy": "-12%",
+      "SVXY_20": "21%",
+      "hist_vrp": "21%",
+      "contango": "0%",
+      "stress_only": "0%",
+      "curve_stress": "0%"
+    },
+    "Aug_2024": {
+      "day": "2024-08-05",
+      "svxy": "-21%",
+      "SVXY_20": "19%",
+      "hist_vrp": "19%",
+      "contango": "19%",
+      "stress_only": "0%",
+      "curve_stress": "0%"
+    },
+    "COVID_2020": {
+      "day": "2020-03-16",
+      "svxy": "-20%",
+      "SVXY_20": "20%",
+      "hist_vrp": "20%",
+      "contango": "0%",
+      "stress_only": "0%",
+      "curve_stress": "0%"
+    }
+  },
+  "mv": {
+    "corr": "0.78",
+    "tan": "0%",
+    "at0": "65%",
+    "at100": "12%",
+    "spy_sr": "0.46",
+    "svxy_sr": "0.26",
+    "mvw": [
+      "1.28",
+      "-0.28"
+    ]
+  },
+  "families": {
+    "A": {
+      "BH": 0,
+      "BY": 0,
+      "Bonf": 0,
+      "n": 13
+    },
+    "B": {
+      "BH": 0,
+      "BY": 0,
+      "Bonf": 0,
+      "n": 13
+    },
+    "C": {
+      "BH": 12,
+      "BY": 5,
+      "Bonf": 5,
+      "n": 13
+    }
+  },
+  "selected_tests": {
+    "A": {
+      "p": "0.531",
+      "BY": "1.000"
+    },
+    "B": {
+      "p": "0.693",
+      "BY": "1.000"
+    },
+    "C": {
+      "p": "0.000",
+      "BY": "0.000"
+    }
+  },
+  "sens_test": {
+    "gross": {
+      "CAGR": "3.72%",
+      "excess": "-0.18%"
+    },
+    "base": {
+      "CAGR": "3.58%",
+      "excess": "-0.30%"
+    },
+    "half_cost": {
+      "CAGR": "3.64%",
+      "excess": "-0.25%"
+    },
+    "double_cost": {
+      "CAGR": "3.46%",
+      "excess": "-0.42%"
+    },
+    "triple_cost": {
+      "CAGR": "3.35%",
+      "excess": "-0.54%"
+    },
+    "extra_session_delay": {
+      "CAGR": "3.29%",
+      "excess": "-0.58%"
+    },
+    "zero_cash_yield": {
+      "CAGR": "0.17%",
+      "excess": "-3.66%"
+    },
+    "10pct_cap": {
+      "CAGR": "3.92%",
+      "excess": "-0.16%"
+    },
+    "30pct_cap": {
+      "CAGR": "3.13%",
+      "excess": "-0.44%"
+    }
+  },
+  "capacity": {
+    "100,000": {
+      "maxADV": "0.04%",
+      "CAGR": "4.01%",
+      "cost": "$1,401"
+    },
+    "1,000,000": {
+      "maxADV": "0.41%",
+      "CAGR": "3.99%",
+      "cost": "$15,868"
+    },
+    "10,000,000": {
+      "maxADV": "4.05%",
+      "CAGR": "3.93%",
+      "cost": "$217,233"
+    },
+    "100,000,000": {
+      "maxADV": "39.97%",
+      "CAGR": "3.73%",
+      "cost": "$3,991,508"
+    }
+  },
+  "cost_bps": "5",
+  "p75_spread": "4.4",
+  "quote_days": 21,
+  "val_sharpe": {
+    "SVXY_20": "0.83",
+    "hist_vrp": "0.75",
+    "ewma_vrp": "0.77",
+    "garch_vrp": "0.62"
+  }
+}
