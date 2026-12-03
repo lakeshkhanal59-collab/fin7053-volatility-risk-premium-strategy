@@ -1,0 +1,788 @@
+[
+  {
+    "title": "Regime-Conditional Volatility\nRisk Premium Harvesting",
+    "subtitle": "Lakesh Khanal   /   FIN 7053   /   December 8, 2026",
+    "body": [
+      "Can a volatility signal improve on static short-volatility exposure?",
+      "SVXY and cash \u2022 $100,000 reference portfolio"
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "Our project investigates whether compensation for bearing volatility risk can support a systematic SVXY strategy. We tested whether deciding when to hold that exposure improved on a simple static allocation. I will explain the economic hypothesis, the test design, and why the evidence led us to reject real-capital deployment.",
+    "source": "Original research_lock.json and final_conclusion.json",
+    "seconds": 25,
+    "appendix": false
+  },
+  {
+    "title": "Why sellers might receive compensation",
+    "subtitle": "Economic hypothesis before the backtest",
+    "body": [
+      "Portfolio hedgers buy crash protection to limit losses and meet risk constraints.",
+      "Sellers accept losses concentrated in bad states, when capital is scarce.",
+      "Funding limits and jump risk constrain supply. Competition need not eliminate compensation.",
+      "Our hypothesis: estimated premium and regime information might identify better times to bear that risk."
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "The rationale comes before the backtest. Investors with equity exposure may value protection especially in crashes. A seller accepts losses precisely when the rest of the portfolio may also be losing. That bad-state exposure can command compensation. It is an economic risk premium rather than risk-free arbitrage. Funding constraints and sudden jumps make unlimited selling unrealistic. Our additional hypothesis was that the attractiveness of bearing that risk varies through time. Whether our chosen forecasts and ETF can monetize that variation is a separate empirical question.",
+    "source": "Economic interpretation. Bollerslev, Tauchen & Zhou (2009), R2; Van Tassel (2022), R4. Institutional examples motivate the hypothesis, not measured demand in our sample.",
+    "seconds": 65,
+    "appendix": false
+  },
+  {
+    "title": "Implied volatility usually exceeded what followed",
+    "subtitle": "Retrospective proxy evidence, January 2016\u2013October 2026 signal dates",
+    "body": [
+      "84.3% positive gaps across 2,718 daily observations",
+      "Average gap: 3.81 volatility points",
+      "Variance gap: 0.00863 annual decimal\u00b2, HAC t = 2.13",
+      "SPY daily sampling, SPX option pricing and overlapping windows limit interpretation."
+    ],
+    "table": null,
+    "chart": {
+      "type": "line",
+      "categories": [
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "series": [
+        {
+          "name": "VIX",
+          "values": [
+            15.8256,
+            11.0902,
+            16.6398,
+            15.3879,
+            29.2513,
+            19.6562,
+            25.6239,
+            16.87,
+            15.6076,
+            18.9611,
+            18.1212
+          ],
+          "fill": "#156F82"
+        },
+        {
+          "name": "Subsequent realized volatility",
+          "values": [
+            11.2002,
+            6.6635,
+            15.6715,
+            11.0504,
+            25.727,
+            12.6307,
+            23.7903,
+            12.5529,
+            12.3431,
+            15.816,
+            13.4873
+          ],
+          "fill": "#C4833E"
+        }
+      ],
+      "format": "0.0",
+      "axis": "Volatility (%) \u00b7 annual means"
+    },
+    "notes": "The chart shows annual averages of VIX and volatility realized over the subsequent thirty calendar days. Across daily observations, VIX exceeded that realized measure on about eighty-four percent of days, by an average three point eight volatility points. That difference is not a variance premium. The variance comparison squares VIX in decimal units and subtracts subsequent annualized squared returns. It is a proxy: VIX uses SPX options, while our realized measure uses daily SPY returns and misses intraday variation. Overlapping windows also require dependence-aware uncertainty. This evidence motivates the hypothesis without establishing a tradable return.",
+    "source": "results/supplementary/theoretical_vrp.csv; features.csv private; Cboe VIX FAQ (R13). Chart annual means, daily gap statistics.",
+    "seconds": 50,
+    "appendix": false
+  },
+  {
+    "title": "SVXY trades VIX futures exposure",
+    "subtitle": "The instrument differs from the theoretical variance premium",
+    "body": [
+      "VIX measures options-implied 30-day volatility. Spot VIX is not directly investable.",
+      "SVXY targets \u22120.5 \u00d7 a short-term VIX futures index\u2019s DAILY return, before fees.",
+      "Contango: F2 > F1. Convergence and daily rolling can benefit inverse exposure, but shocks can overwhelm it.",
+      "Daily compounding, tracking, futures repricing and fees determine the ETF payoff."
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "SVXY does not directly sell SPX options or variance swaps. It targets minus one-half of a daily VIX futures index return. The index rolls exposure between near monthly contracts. Contango means the second contract is above the first, and a stable curve can favor the short side through convergence. But contango is not guaranteed profit, and a volatility shock can dominate carry. Daily compounding also makes a long holding-period return different from minus one-half of the index cumulative return. We begin the main backtest after the old minus-one-times objective ended.",
+    "source": "ProShares SVXY objective R1; SEC 2018 announcement; Cboe VX specifications R9. Primary backtest starts March 1, 2018.",
+    "seconds": 45,
+    "appendix": false
+  },
+  {
+    "title": "Forecasting the variance gap",
+    "subtitle": "Same variance units and 30-calendar-day horizon",
+    "body": [
+      "Signal = (VIX / 100)\u00b2 \u2212 forecast annualized variance",
+      "Lower forecast loss does not ensure a better tradable SVXY signal."
+    ],
+    "table": [
+      [
+        "Forecast",
+        "Information available at signal close"
+      ],
+      [
+        "Historical variance",
+        "21 SPY log-total-return observations, sample variance"
+      ],
+      [
+        "EWMA",
+        "Recent squared returns receive more weight, \u03bb = 0.94"
+      ],
+      [
+        "GARCH(1,1)",
+        "Conditional variance, monthly rolling refits, logged EWMA fallback"
+      ]
+    ],
+    "chart": null,
+    "notes": "We compared a simple historical sample variance, an exponentially weighted forecast, and GARCH. All forecasts use information available through the signal day. The historical forecast multiplies daily sample variance by the actual upcoming exchange sessions in thirty calendar days and then by three hundred sixty-five over thirty. EWMA uses lambda point nine four. GARCH refits monthly on a rolling sample and has a logged fallback if fitting fails. Better variance prediction does not guarantee better ETF timing because the ETF payoff also depends on futures repricing and execution.",
+    "source": "Original src/forecast.py, research_lock.json; results/forecast_comparison.csv. EWMA/GARCH are extensions beyond the five lecture PDFs.",
+    "seconds": 45,
+    "appendix": false
+  },
+  {
+    "title": "Selected rule: hist_vrp",
+    "subtitle": "A deterministic 0% or 20% SVXY target, with the rest in cash",
+    "body": [
+      "Positive historical-forecast variance gap: target 20% SVXY. Otherwise: target 0%.",
+      "Daily close information drives next-session-open rebalancing. No curve or stress gate in this selected rule.",
+      "Illustration: VIX = 20, forecast volatility = 15% \u2192 0.0400 \u2212 0.0225 = 0.0175.",
+      "For $100,000: target $20,000 SVXY and $80,000 cash before costs. A 50% ETF loss implies about 10% portfolio loss."
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "The selected strategy uses only the historical-variance gap. Positive means a twenty-percent SVXY target, otherwise cash. It does not add a curve or stress filter. For example, VIX at twenty corresponds to point zero four variance. A forecast volatility of fifteen percent corresponds to point zero two two five. Their positive difference turns the signal on. The target is twenty thousand dollars in SVXY for the reference portfolio, before costs. The next opening price determines the historical share adjustment. The cap limits concentration but cannot prevent an overnight loss. Other registered specifications test filters or dynamic sizing separately.",
+    "source": "Original src/engine.py signals(), research_lock.json; numerical example is illustrative, not an observed trading signal.",
+    "seconds": 50,
+    "appendix": false
+  },
+  {
+    "title": "Research design and statistical validation",
+    "subtitle": "Frozen chronological selection, followed by a retrospective final test",
+    "body": [
+      "13 specifications. HAC(22), BY 5% primary, BH and Bonferroni reported.",
+      "Monthly GARCH refits and yearly slices, without a new rolling winner search.",
+      "Prior raw-data inspection limits the holdout claim. Supplementary diagnostics are retrospective."
+    ],
+    "table": [
+      [
+        "Stage",
+        "Dates",
+        "Purpose"
+      ],
+      [
+        "Development",
+        "Mar 2018\u2013Dec 2022",
+        "Build and diagnose fixed specifications"
+      ],
+      [
+        "Validation",
+        "2023\u20132024",
+        "Eligibility, Sharpe and simplicity selection"
+      ],
+      [
+        "Final test",
+        "Jan 2025\u2013Nov 24, 2026",
+        "Evaluate the locked choice"
+      ]
+    ],
+    "chart": null,
+    "notes": "We developed rules on the earliest period and selected on twenty twenty-three and twenty-four. Eligibility required positive excess return, drawdown no greater than fifteen percent, and enough invested days. Among eligible models we favored simplicity within point one Sharpe of the best. We then retained that selection in the final period. Thirteen tests per family require multiple-testing correction. HAC errors and block bootstrap address dependence, while BY is our conservative primary correction. The holdout is historical and retrospective because raw coverage had already been inspected. Monthly model refits are sequential, but we did not conduct a rolling search for a new winning strategy.",
+    "source": "Original research_lock.json, results/selection_lock.json, methodology_amendment_01.json. Cost clarification preserved. Original 2016\u2013Feb 2018 initialization excluded from primary performance.",
+    "seconds": 55,
+    "appendix": false
+  },
+  {
+    "title": "The selected rule lagged cash in the final test",
+    "subtitle": "January 2025\u2013November 24, 2026 \u00b7 same dates, cash convention and modeled costs",
+    "body": [
+      "Net CAGR: 3.58% selected versus 4.15% cash and 4.57% static.",
+      "Selected annualized arithmetic excess mean: \u22120.30%."
+    ],
+    "table": [
+      [
+        "Final test metric",
+        "hist_vrp",
+        "Static 20%",
+        "Cash proxy"
+      ],
+      [
+        "CAGR",
+        "3.58%",
+        "4.57%",
+        "4.15%"
+      ],
+      [
+        "Annual volatility",
+        "6.89%",
+        "7.33%",
+        "0.16%"
+      ],
+      [
+        "Excess Sharpe",
+        "-0.044",
+        "0.092",
+        "n/a"
+      ],
+      [
+        "Maximum drawdown",
+        "5.66%",
+        "7.30%",
+        "0.00%"
+      ]
+    ],
+    "chart": null,
+    "notes": "These are final-test results only, on consistent dates and assumptions. The selected strategy earned three point five eight percent annualized, versus four point one five for the cash proxy and four point five seven for static twenty-percent SVXY. Its drawdown was lower than the static sleeve, but its excess Sharpe was slightly negative. CAGR compounds wealth. The annualized arithmetic excess mean is a different statistic and was negative point three percent. The historical cash return is a lagged Treasury-rate proxy, not an interest rate promised by an Alpaca paper account.",
+    "source": "results/supplementary/static_selected_cash_same_inputs.csv; original results/performance.csv. Cash Sharpe is n/a when excess returns are identically zero.",
+    "seconds": 40,
+    "appendix": false
+  },
+  {
+    "title": "Timing did not show reliable incremental value",
+    "subtitle": "Retrospective comparison with static exposure at each rule\u2019s average target weight",
+    "body": [
+      "13 of 13 full-period timing contributions were negative.",
+      "hist_vrp: \u22120.91 percentage point/year, HAC t = \u22121.09.",
+      "Ex-post average weights make this an attribution diagnostic.",
+      "Original final-test families A and B: zero BY discoveries."
+    ],
+    "table": null,
+    "chart": {
+      "type": "bar",
+      "direction": "bar",
+      "categories": [
+        "vol_target",
+        "contango",
+        "hist_vrp",
+        "ewma_vrp",
+        "garch_vrp",
+        "ewma_curve",
+        "garch_curve",
+        "stress_only",
+        "curve_stress",
+        "ewma_curve_stress",
+        "garch_curve_stress",
+        "ewma_dynamic",
+        "garch_dynamic"
+      ],
+      "series": [
+        {
+          "name": "Annual timing contribution",
+          "values": [
+            -0.8572,
+            -1.282,
+            -0.906,
+            -0.5509,
+            -0.1574,
+            -0.7733,
+            -1.5108,
+            -1.2952,
+            -2.0434,
+            -1.5206,
+            -2.287,
+            -1.2602,
+            -1.8337
+          ],
+          "fill": "#A84C4C"
+        }
+      ],
+      "format": "0.0\"%\"",
+      "axis": "Annualized arithmetic return difference (percentage points)"
+    },
+    "notes": "To distinguish timing from exposure, the supplementary comparison uses each strategy\u2019s own average target weight as a constant sleeve. All thirteen full-period differences were negative. For the selected rule the difference was about minus point nine one percentage point annually, with a HAC t statistic near minus one point one. These average weights are known only afterward, so this is a retrospective attribution rather than an investable holdout benchmark. Negative point estimates do not prove every timing rule is harmful. The original confirmatory tests also found no reliable excess-return or incremental discoveries after correction.",
+    "source": "results/supplementary/static_vs_timing.csv full rows; results/confirmatory_tests.csv A/B. Ex-post target exposure differs slightly from realized ending exposure.",
+    "seconds": 45,
+    "appendix": false
+  },
+  {
+    "title": "Equity exposure and crash losses remain",
+    "subtitle": "Factor attribution is retrospective and model dependent",
+    "body": [
+      "CAPM ends Nov 24, 2026. FF5 + momentum ends Sep 30, 2026. HAC(22).",
+      "Selected shock-window returns: COVID \u221212.65%, Aug 2024 \u22122.45%, Apr 2025 \u22123.79%.",
+      "No significant positive linear-factor alpha here. A downside-proxy intercept does not establish investable alpha."
+    ],
+    "table": [
+      [
+        "Portfolio",
+        "CAPM \u03b2",
+        "CAPM \u03b1 / year (t)",
+        "FF5 + momentum \u03b1 (t)"
+      ],
+      [
+        "Selected",
+        "0.26",
+        "-1.70% (-1.13)",
+        "-1.32% (-0.88)"
+      ],
+      [
+        "Static 20%",
+        "0.31",
+        "-0.96% (-0.69)",
+        "-0.58% (-0.41)"
+      ],
+      [
+        "SVXY 100%",
+        "1.55",
+        "-4.57% (-0.65)",
+        "-2.62% (-0.37)"
+      ]
+    ],
+    "chart": null,
+    "notes": "SVXY has substantial equity-market exposure. The selected portfolio\u2019s CAPM beta is about point two six, and neither its CAPM nor its six-factor intercept provides significant positive alpha. CAPM and Fama-French use different available end dates, so compare within each model. The selected rule also lost in COVID and the later volatility shocks. Its overnight holdings remained exposed on the worst days. A significant intercept in the original nonlinear downside regression depends on a nontraded payoff proxy. It does not overturn the negative deployment conclusion or prove that the theoretical premium was captured.",
+    "source": "results/supplementary/factor_attribution.csv; results/historical_stress.csv. CAPM SPY/lagged Treasury RF; FF uses French market/RF. Alphas annualized arithmetic intercepts, not CAGR.",
+    "seconds": 50,
+    "appendix": false
+  },
+  {
+    "title": "Execution and paper implementation",
+    "subtitle": "Read-only broker test completed December 3, 2026",
+    "body": [
+      "Research: next open, 5 bps one-way floor from development SIP quotes, plus illustrative impact.",
+      "Capacity uses lagged dollar ADV and a 1% participation screen. Large orders require a different execution study.",
+      "Paper test: authentication and Dec 2 SPY/SVXY/VIX inputs passed. Signal target 0%. Zero orders.",
+      "Adapter: ownership checks, durable client IDs and fill reconciliation. Submission defaults off.",
+      "Whole-share opening orders can underinvest or miss fills. Paper cash earns no assumed T-bill return."
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "The cost model uses development opening quotes and a five-basis-point floor plus a stylized impact term. It is not a fitted execution simulator or proof of scalable capacity. For implementation we authenticated the paper endpoint and retrieved completed December second inputs without submitting any order. The selected signal targeted cash. The adapter checks ownership, resources, session dates and duplicate IDs, and can reconcile fills after interruption. Mock tests exercised submission and recovery. Actual broker order acceptance and fills remain untested. Whole-share limit-on-open buys differ from the research\u2019s fractional opening fills and may underinvest or fail to fill.",
+    "source": "results/cost_calibration.json, capacity.csv, paper_implementation_evidence.json; paper_trading/trader.py and tests/test_paper.py. Alpaca order API and fractional trading docs accessed Dec 3, 2026.",
+    "seconds": 50,
+    "appendix": false
+  },
+  {
+    "title": "Conclusion: no supported timing edge",
+    "subtitle": "Recommendation: no real-capital deployment under the tested specifications",
+    "body": [
+      "Economic rationale: compensation for bearing costly crash risk.",
+      "Empirical finding: selected timing lagged cash in the final test and showed no reliable incremental edge.",
+      "Implementation finding: a guarded prospective paper demonstration is feasible.",
+      "The research supports careful measurement and a negative deployment decision, rather than a profitability claim."
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "Our economic rationale was credible: sellers may receive compensation for absorbing crash risk. But that does not mean any particular ETF or timing algorithm will capture it reliably. Our selected rule lagged cash in the final test, and the tests did not establish incremental value over simpler exposure. We can demonstrate a guarded paper implementation, but a few days of paper trading could not establish profitability. The warranted conclusion is to reject real-capital deployment under these specifications. The contribution is the disciplined connection from hypothesis to instrument, test and decision.",
+    "source": "Original results/final_conclusion.json; supplementary verification and live read-only evidence. No changes to original deployment gate.",
+    "seconds": 35,
+    "appendix": false
+  },
+  {
+    "title": "A1 \u00b7 Complete specification registry",
+    "subtitle": "Original 13 active rules, unchanged",
+    "body": [
+      "Benchmarks: cash, SPY total return, SVXY 100%, SVXY 20%, validation-scaled controls."
+    ],
+    "table": [
+      [
+        "Rule",
+        "Gate or sizing definition"
+      ],
+      [
+        "vol_target",
+        "4% annual volatility target, max20%, no predictive gate"
+      ],
+      [
+        "contango",
+        "20% if F2>F1"
+      ],
+      [
+        "hist_vrp",
+        "20% if VIX^2 exceeds HV21 expected30-day variance"
+      ],
+      [
+        "ewma_vrp",
+        "20% if EWMA VRP>0"
+      ],
+      [
+        "garch_vrp",
+        "20% if GARCH VRP>0"
+      ],
+      [
+        "ewma_curve",
+        "EWMA VRP>0 and contango"
+      ],
+      [
+        "garch_curve",
+        "GARCH VRP>0 and contango"
+      ],
+      [
+        "stress_only",
+        "20% if all stress limits pass"
+      ],
+      [
+        "curve_stress",
+        "20% if contango and stress limits pass"
+      ],
+      [
+        "ewma_curve_stress",
+        "EWMA VRP>0, contango, stress limits"
+      ],
+      [
+        "garch_curve_stress",
+        "GARCH VRP>0, contango, stress limits"
+      ],
+      [
+        "ewma_dynamic",
+        "EWMA combined gates and volatility sizing"
+      ],
+      [
+        "garch_dynamic",
+        "GARCH combined gates and volatility sizing"
+      ]
+    ],
+    "chart": null,
+    "notes": "All thirteen active rules remain in the original registry. The selected hist_vrp has no curve or stress filter. Dynamic variants use four-percent portfolio volatility targeting capped at twenty percent. Benchmarks do not participate as active candidates in selection.",
+    "source": "results/strategy_definitions.csv; src/engine.py signals(); research_lock.json",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A2 \u00b7 Forecast accuracy and trading performance",
+    "subtitle": "Original purged final-test forecast diagnostics",
+    "body": [
+      "Monthly GARCH: 119 fits, 2 EWMA fallbacks. No future returns in forecasts.",
+      "Daily squared-return labels are noisy. Forecast loss does not measure tradable ETF profit."
+    ],
+    "table": [
+      [
+        "Model",
+        "RMSE variance",
+        "QLIKE",
+        "Correlation"
+      ],
+      [
+        "hist",
+        "0.0661",
+        "-2.483",
+        "0.145"
+      ],
+      [
+        "ewma",
+        "0.0592",
+        "-2.505",
+        "0.148"
+      ],
+      [
+        "garch",
+        "0.0538",
+        "-2.595",
+        "0.156"
+      ]
+    ],
+    "chart": null,
+    "notes": "Targets crossing sample boundaries were purged. QLIKE here uses an additive-constant convention and may be negative. Lower loss is better within this convention. GARCH has better test forecast loss but was not the validation-selected trading strategy.",
+    "source": "results/forecast_comparison.csv, garch_fit_log.csv; src/forecast.py",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A3 \u00b7 Results by period",
+    "subtitle": "CAGR and drawdown from identical underlying ledgers",
+    "body": [
+      "Full period is descriptive. It includes development, validation and final test."
+    ],
+    "table": [
+      [
+        "Period",
+        "hist CAGR / DD",
+        "Static20 CAGR / DD",
+        "Cash CAGR"
+      ],
+      [
+        "development",
+        "1.61% / 14.44%",
+        "3.25% / 16.55%",
+        "1.31%"
+      ],
+      [
+        "validation",
+        "10.50% / 8.18%",
+        "11.35% / 8.18%",
+        "5.40%"
+      ],
+      [
+        "test",
+        "3.58% / 5.66%",
+        "4.57% / 7.30%",
+        "4.15%"
+      ],
+      [
+        "full",
+        "4.01% / 14.44%",
+        "5.33% / 16.55%",
+        "2.84%"
+      ]
+    ],
+    "chart": null,
+    "notes": "Do not combine full-sample risk metrics with holdout performance without labels. The original full sample starts March2018. Cash proxy has no mark-to-market Treasury-price risk in this simple historical treatment.",
+    "source": "results/supplementary/static_selected_cash_same_inputs.csv",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A4 \u00b7 Multiple testing and uncertainty",
+    "subtitle": "13 hypotheses per original family, final test",
+    "body": [
+      "Selected excess-mean bootstrap 95% interval: \u22128.27% to +6.73% per year.",
+      "BY controls FDR under dependence when individual p-values are valid.",
+      "Nonlinear family C significance depends on a nontraded downside regressor."
+    ],
+    "table": [
+      [
+        "Family",
+        "Question",
+        "BH / BY / Bonf.",
+        "hist_vrp raw p"
+      ],
+      [
+        "A",
+        "Net excess mean > 0",
+        "0 / 0 / 0",
+        "0.531470"
+      ],
+      [
+        "B",
+        "Difference vs risk-matched curve+stress",
+        "0 / 0 / 0",
+        "0.692995"
+      ],
+      [
+        "C",
+        "Market + downside intercept",
+        "12 / 5 / 5",
+        "0.000005"
+      ]
+    ],
+    "chart": null,
+    "notes": "Bonferroni controls family-wise error; BH controls false discovery rate under its dependence assumptions; BY adds a harmonic factor for arbitrary dependence. Corrections do not repair poor data or guarantee economically meaningful returns. Bootstrap conditions on the selected rule and does not capture all selection uncertainty.",
+    "source": "results/confirmatory_tests.csv; results/final_conclusion.json. Bootstrap: 1,000 circular blocks, 22 sessions, seed7053.",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A5 \u00b7 Mean-variance diagnostics",
+    "subtitle": "Development only, supplementary and retrospective",
+    "body": [
+      "Cash has no unique allocation without a return/risk constraint.",
+      "1,000 circular 22-session block resamples show unstable estimates.",
+      "These optimizations did not set the original cap or select the strategy."
+    ],
+    "table": [
+      [
+        "Diagnostic",
+        "Result"
+      ],
+      [
+        "Long-only tangency risky mix",
+        "100% SPY, 0% SVXY"
+      ],
+      [
+        "Unconstrained minimum variance",
+        "128.17% SPY, \u221228.17% SVXY"
+      ],
+      [
+        "Long-only minimum-variance risky mix",
+        "100% SPY, 0% SVXY"
+      ],
+      [
+        "Bootstrap tangency SVXY weights",
+        "64.7% at 0%, 12.1% at 100%"
+      ]
+    ],
+    "chart": null,
+    "notes": "The supplementary script originally labeled the minimum-variance weights without making the unconstrained short explicit. We preserve that result and add the constrained risky solution. These are risky-asset mixes, not an optimized SPY/SVXY/cash allocation. If cash has zero excess variance and no required return, pure cash minimizes variance.",
+    "source": "results/supplementary/mean_variance_dev.json; research/supplementary_verification.json. Original STR035 unconstrained weights relabeled correctly.",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A6 \u00b7 Costs, delay and capacity",
+    "subtitle": "Fixed scenarios without reselection",
+    "body": [
+      "$100k maximum order \u2248 0.041% ADV. At $10m, some orders exceed the 1% screen.",
+      "Illustrative impact = 1 bp \u00d7 sqrt(order / (0.001 \u00d7 lagged ADV)), capped at 100 bps.",
+      "No observed fills, optimal execution calibration or large-scale capacity proof."
+    ],
+    "table": [
+      [
+        "Scenario",
+        "Final-test CAGR"
+      ],
+      [
+        "gross",
+        "3.72%"
+      ],
+      [
+        "base",
+        "3.58%"
+      ],
+      [
+        "half_cost",
+        "3.64%"
+      ],
+      [
+        "double_cost",
+        "3.46%"
+      ],
+      [
+        "triple_cost",
+        "3.35%"
+      ],
+      [
+        "extra_session_delay",
+        "3.29%"
+      ],
+      [
+        "zero_cash_yield",
+        "0.17%"
+      ]
+    ],
+    "chart": null,
+    "notes": "A delay or cost sensitivity is not a new opportunity to select a winning parameter. Capacity is an operational screen based on lagged volume and an assumed impact function. VWAP, TWAP and participation algorithms were discussed in class, but none was fitted or executed in this backtest.",
+    "source": "results/cost_delay_sensitivity.csv; capacity.csv; research_lock.json. Exact scenarios retained in source results.",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A7 \u00b7 Exposure during market shocks",
+    "subtitle": "Holdings entering the worst SVXY session, before that day\u2019s opening trade",
+    "body": [
+      "Prior-close holdings are different from weights after the next opening rebalance.",
+      "Gate exits and missed rebounds require date-by-date ledger evidence.",
+      "Closing-data filters cannot retroactively avoid an overnight gap."
+    ],
+    "table": [
+      [
+        "Event",
+        "Worst ETF day",
+        "Prior-close sleeve",
+        "Window return"
+      ],
+      [
+        "COVID_2020",
+        "2020-03-16",
+        "19.82%",
+        "-12.65%"
+      ],
+      [
+        "Aug_2024",
+        "2024-08-05",
+        "18.69%",
+        "-2.45%"
+      ],
+      [
+        "Apr_2025",
+        "2025-04-03",
+        "20.56%",
+        "-3.79%"
+      ]
+    ],
+    "chart": null,
+    "notes": "Exposure means the position carried into the session, not a claim that the filter held that weight all day. These observations show exposure at specific shocks, not a causal explanation of all strategy underperformance. The mean return after backwardation is retrospective and mixes exceptional recovery episodes.",
+    "source": "results/supplementary/crash_exposure.csv; original private ledgers and features. Event windows: Feb19\u2013Apr30 2020, Aug1\u201315 2024, Apr1\u201330 2025.",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A8 \u00b7 February 2018 stress illustration",
+    "subtitle": "Old \u22121\u00d7 objective, excluded from the primary backtest",
+    "body": [
+      "SVXY objective changed at Feb 27 close. Current \u22120.5\u00d7 regime begins Feb 28.",
+      "Half of individual F1/F2 shocks is not a reconstruction of the current daily index.",
+      "A generic 50% ETF loss at a 20% weight costs about 10% before other changes."
+    ],
+    "table": [
+      [
+        "Historical simulation, Feb1\u201327",
+        "Portfolio return"
+      ],
+      [
+        "SVXY_20",
+        "-18.78%"
+      ],
+      [
+        "hist_vrp",
+        "-17.97%"
+      ],
+      [
+        "contango",
+        "-3.01%"
+      ],
+      [
+        "stress_only",
+        "-0.11%"
+      ],
+      [
+        "curve_stress",
+        "0.02%"
+      ]
+    ],
+    "chart": null,
+    "notes": "These February2018 rule simulations are supplementary historical illustrations using the old fund. Do not concatenate them into the primary current-objective backtest or advertise a precise hypothetical current-fund loss from individual futures changes. The objective changed after the February27 close.",
+    "source": "results/supplementary/feb2018_rules.csv; ProShares R1, SEC announcement https://www.sec.gov/Archives/edgar/data/1415311/000119312518059052/d503117dex991.htm",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A9 \u00b7 Course mastery and reproducibility",
+    "subtitle": "All five FIN 7053 lectures",
+    "body": [
+      "New tests re-execute notebooks and ledgers with authorized data. Public package excludes restricted prices and quotes.",
+      "No claim of live fills, a fitted VWAP/POV algorithm or a new rolling model-selection experiment."
+    ],
+    "table": [
+      [
+        "Lecture and PDF pages",
+        "Application in this project"
+      ],
+      [
+        "1: 14\u201324, 38\u201346",
+        "Order types, API, economic premium, CAPM"
+      ],
+      [
+        "2: 5\u201315, 18\u201336",
+        "Factors, risk metrics, covariance, sizing, corporate actions"
+      ],
+      [
+        "3: 4\u201320, 35\u201340",
+        "Estimation uncertainty, constraints, bias controls"
+      ],
+      [
+        "4: 3\u201322, 27\u201332",
+        "Data snooping, BH/BY/Bonferroni, sequential refits, costs"
+      ],
+      [
+        "5: 10\u201324",
+        "Execution, liquidity participation, implementation shortfall"
+      ]
+    ],
+    "chart": null,
+    "notes": "GARCH, QLIKE, HAC and block bootstrap extend the supplied lectures. Pairs trading, cointegration and CVXPY are not claimed as implemented. Source reconstruction requires data permissions and may differ after vendor revisions. Public saved-statistic checks are distinct from private numerical replay.",
+    "source": "research/course_concept_inventory.csv, original five lecture PDFs and project brief; research/reconciliation.json.",
+    "seconds": 0,
+    "appendix": true
+  },
+  {
+    "title": "A10 \u00b7 References and AI assistance",
+    "subtitle": "Original research preserved, supplementary interpretations corrected",
+    "body": [
+      "Bollerslev, Tauchen & Zhou (2009), Expected Stock Returns and Variance Risk Premia.",
+      "Van Tassel (2022), Equity Volatility Term Premia, NY Fed Staff Report 867.",
+      "ProShares SVXY objective. Cboe VIX/VX documentation. Alpaca market data and order API.",
+      "Benjamini & Yekutieli (2001). Patton (2011). Ken French daily FF5 and momentum data.",
+      "AI assisted coding, analysis, verification and presentation preparation. The presenter must understand and defend the findings."
+    ],
+    "table": null,
+    "chart": null,
+    "notes": "Full bibliographic details and links are in research/references.csv and README. The original archive, lock and results remain preserved. This submission excludes the separate volatility-managed-SPY project. We make no claim that overlapping earlier studies independently confirm these results. AI assistance does not replace the student\u2019s responsibility to understand and verify the work.",
+    "source": "research/references.csv; supplemental primary-source URLs in README. No unrelated strategy included.",
+    "seconds": 0,
+    "appendix": true
+  }
+]
