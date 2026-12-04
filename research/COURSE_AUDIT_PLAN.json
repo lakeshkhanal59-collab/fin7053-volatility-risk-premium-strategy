@@ -1,0 +1,49 @@
+{
+  "status": "LOCKED_BEFORE_NEW_DIAGNOSTIC_OUTPUTS",
+  "date": "2026-12-04",
+  "preserve": [
+    "original research lock",
+    "selection",
+    "engine",
+    "forecasts",
+    "all original historical results",
+    "all presentation files"
+  ],
+  "additions": [
+    "risk metrics and regression uncertainty",
+    "raw vs adjusted test summary",
+    "repeated fixed-specification rolling/anchored/standard train-test diagnostics through2024 only",
+    "execution IS/VS calculator and clearly modeled historical opening replay",
+    "prospective ADV order guard and audit logging",
+    "lecture mastery matrix and evidence index",
+    "reported-only alternatives registry pending original study packages"
+  ],
+  "walk_forward": {
+    "train_months": 12,
+    "test_months": 3,
+    "start": "2018-03-01",
+    "last_test_date": "2024-12-31",
+    "rolling_step_months": 3,
+    "anchored_fixed_start": "2018-03-01",
+    "standard_step_months": 15,
+    "selection": "NONE: every original rule evaluated separately; hist_vrp remains selected",
+    "successful_window": "positive net mean excess over original cash proxy",
+    "WFE": "OOS excess Sharpe / IS excess Sharpe when IS Sharpe>0; near-zero positive denominator flagged below0.10",
+    "uncertainty": "descriptive; earlier history already inspected; folds not assumed independent"
+  },
+  "execution": {
+    "sample": "original development opening-quote dates only",
+    "arrival": "first valid SIP NBBO at/after09:30 ET",
+    "modeled_fill": "arrival ask for buy / bid for sell +2bps adverse buffer + original illustrative impact",
+    "size_dollars": [
+      20000,
+      200000,
+      2000000
+    ],
+    "VWAP": "same five-minute interval trade data if available; otherwise report unavailable, not daily VWAP",
+    "actual_orders": 0
+  },
+  "hypothesis_registry": "original A/B/C unchanged; supplementary economic questions not replacements",
+  "presentation": "NO slides will be created or changed in this stage",
+  "related_work_scope": "User clarified STR035 only. No STR016/016B/022/033 alternatives added. STR035 is supplementary analysis, not a separate selected strategy."
+}

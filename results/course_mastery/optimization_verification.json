@@ -1,0 +1,33 @@
+{
+  "sample": "development only",
+  "mean_vector": [
+    0.0981274539842769,
+    0.10293228322815166
+  ],
+  "covariance": [
+    [
+      0.04473108086274112,
+      0.06401538693827963
+    ],
+    [
+      0.06401538693827963,
+      0.1517590556978564
+    ]
+  ],
+  "max_Sharpe_risky_weights": [
+    1.0,
+    0.0
+  ],
+  "min_variance_long_only_risky_weights": [
+    1.0,
+    0.0
+  ],
+  "min_variance_unconstrained_risky_weights": [
+    1.281689827650627,
+    -0.28168982765062706
+  ],
+  "independent_continuous_optimizer_matches_original_grid": true,
+  "bootstrap_1000_draws_independently_reproduced": true,
+  "cash_warning": "Unrestricted cash implies pure cash minimum variance absent required return; risky mixes only.",
+  "CVXPY": "Not necessary for a one-dimensional bounded quadratic; scipy optimizer independently checks solution."
+}

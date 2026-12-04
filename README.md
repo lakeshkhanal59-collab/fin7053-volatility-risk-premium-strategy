@@ -1,4 +1,6 @@
 # Regime-Conditional Volatility Risk Premium Harvesting
+
+**December4 course-mastery audit:** research/implementation audit updated and independently checked. The presentation directory still contains the unchanged December3draft. No slides have been rebuilt. Start with `research/COURSE_MASTERY_AUDIT.md`, the40concept matrix and `research/COURSE_CONCEPT_INDEX.md`.
 FIN 7053 final project · Lakesh Khanal · presentation December 8, 2026.
 
 **Conclusion: do not deploy real capital under the tested specifications.** A plausible compensation for bearing crash risk did not establish a reliable timing edge in our SVXY implementation. Profitability is not assumed from economic theory or API feasibility.
@@ -72,3 +74,23 @@ Tail jumps, equity beta, imperfect volatility proxies, historical selection, noi
 Academic references and URLs: [research/references.csv](research/references.csv). Core sources: Bollerslev, Tauchen & Zhou(2009); Van Tassel, NYFed Staff Report867 revised2022; Patton(2011); Benjamini & Yekutieli(2001); Cboe VIX/VX and ProShares SVXY documentation. Daily factor data: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html . Operational sources accessed December3,2026: https://docs.alpaca.markets/us/reference/postorder and https://docs.alpaca.markets/us/v1.1/docs/fractional-trading .
 
 AI assisted original research code, supplementary analysis, reconciliation, tests and presentation preparation. The presenter must understand and defend every result. No claim is made that the student has already completed an independent review of this final package. Local Git commits document actual preparation, not a backdated research history. Public publication awaits the user's authorization.
+
+
+## December4 course-mastery reproduction
+The original research lock, engine, forecast source, selection and historical results remain unchanged. New outputs live in `results/course_mastery/`. The original notebook cells remain, with clearly labeled supplements appended to06/07. The selected strategy remains hist_vrp and no new strategy is selected.
+
+With authorized frozen inputs staged in the repository, run:
+```bash
+python src/course_audit.py
+python src/walk_forward.py
+python src/verify_forecasts.py
+python src/execution_diagnostics.py
+python -m unittest discover -s tests -v
+```
+If inputs are held separately, set `FIN7053_AUDIT_INPUT_ROOT=/path/to/authorized_project`. The input root contains data/clean/features.csv, raw market/curve/calendar files, original ledgers, and the original French factor snapshot in data/external. `course_audit.py` compares the original aggregate results in this package, not an alternate selection.
+
+`execution_diagnostics.py` uses the original21 development quote snapshots in `data/raw/cost_quotes/` and optional matching1minute SIP bars in `data/raw/execution_bars/`. `--fetch` explicitly permits GET-only bar acquisition using private environment credentials. It never submits orders. Archived raw quotes and new minute bars are not redistributed. Without interval bars, IS can still be computed from available quotes but VS is unavailable. Missing quote-child coverage yields a partial replay, not invented fills. Public aggregate results permit reviewing the diagnostics without vendor-data access.
+
+For full acquisition/reconstruction and license limitations see data/README.md. New notebook outputs are cleared in the public package to avoid redistributing prices. See `results/course_mastery/notebook_reexecution.json` for execution evidence. The course diagnostic WFE is repeated fixed-policy evaluation; it does not claim an optimize-then-test WFO or a new holdout. All data end before2025for these windows. The actual statistical deployment decision is unchanged.
+
+STR035 is the only Claude supplement in scope. It is analytical support for the original VRP project, not a separate selected strategy. No other strategy was added. No public GitHub action or paper order has been authorized or performed.

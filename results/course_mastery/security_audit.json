@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "objects_scanned": 395,
+  "actual_secret_values_checked": true,
+  "current_account_identifiers_checked_in_memory": true,
+  "machine_paths_checked": true,
+  "raw_vendor_data_excluded": true,
+  "Git_history_checked": true,
+  "findings": []
+}

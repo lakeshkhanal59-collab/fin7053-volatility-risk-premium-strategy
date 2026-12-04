@@ -66,7 +66,7 @@ def signal(log_returns, vix, horizon_sessions):
     return {'forecast_annual_variance':variance,'vix_annual_variance':(vix/100)**2,'vrp':vrp,'target_weight':.2 if vrp>0 else 0.}
 
 def sessions(broker,now):
-    cal=broker.get('/v2/calendar',{'start':str((now-timedelta(days=100)).date()),'end':str((now+timedelta(days=65)).date())})
+    cal=broker.get('/v2/calendar',{'start':str((now-timedelta(days=180)).date()),'end':str((now+timedelta(days=65)).date())})
     done=[c for c in cal if datetime.fromisoformat(c['date']+'T'+c['close']).replace(tzinfo=ET)+timedelta(minutes=20)<now]
     if not done:raise SafetyError('No completed session')
     day=done[-1]['date'];future=[c for c in cal if c['date']>day]
@@ -81,7 +81,7 @@ def latest_inputs(broker,now,cal,day,horizon):
     Missing action API, bar, session, split-adjustment, or VIX observations block trading.
     Annualization agrees with the historical model; no future outcomes enter the signal.
     """
-    start=str(datetime.fromisoformat(day).date()-timedelta(days=75));out={}
+    start=str(datetime.fromisoformat(day).date()-timedelta(days=120));out={}
     for symbol in ['SPY','SVXY']:
         bars=broker.get(f'/v2/stocks/{symbol}/bars',{'timeframe':'1Day','start':start,'end':(now-timedelta(minutes=20)).isoformat(),'feed':'sip','adjustment':'raw','limit':1000},data=True)
         if bars.get('next_page_token'):raise SafetyError('Unexpected bar pagination')
@@ -113,9 +113,19 @@ def latest_inputs(broker,now,cal,day,horizon):
         v=pd.read_csv(io.StringIO(r.text));v.columns=v.columns.str.strip().str.upper();d=pd.to_datetime(v.DATE).dt.strftime('%Y-%m-%d');rows=v.loc[d==day]
     except Exception:raise SafetyError('Cboe dated VIX retrieval failed') from None
     if len(rows)!=1:raise SafetyError('Stale or duplicate VIX observation')
+    svxy=out['SVXY']
+    if len(svxy)<63 or 'v' not in svxy or not np.isfinite(svxy[['c','v']].tail(63).to_numpy()).all() or (svxy.v.tail(63)<=0).any():raise SafetyError('Missing63-session dollar-volume history')
+    adv=float((svxy.c*svxy.v).tail(63).mean())
     sig=signal(np.log1p(tr.dropna()),float(rows.CLOSE.iloc[0]),horizon)
+    sig['SVXY_ADV63_dollars']=adv
     sig.update({'signal_date':day,'reference_price':float(out['SVXY'].c.iloc[-1]),'SPY_SVXY_SIP_complete':True,'SPY_corporate_action_crosscheck':True,'VIX_same_session':True})
     return sig
+
+def validate_liquidity(order_dollars,adv_dollars,maximum_fraction=.01):
+    """Prospective1% ADV order guard; a screen, not a guarantee of auction liquidity."""
+    if not all(math.isfinite(float(v)) for v in [order_dollars,adv_dollars,maximum_fraction]) or order_dollars<0 or adv_dollars<=0 or maximum_fraction<=0:raise SafetyError('Invalid liquidity inputs')
+    if order_dollars/adv_dollars>maximum_fraction:raise SafetyError('Order exceeds1% ADV auction screen; manual execution review required')
+    return order_dollars/adv_dollars
 
 class Trader:
     """Explicit position ownership and durable client-ID claims prevent unintended trades."""
@@ -133,7 +143,7 @@ class Trader:
             if order:
                 filled=float(order.get('filled_qty') or 0);old=float(self.state.get('seen_fill',0));delta=filled-old
                 self.state['owned_qty']+=delta*(1 if order['side']=='buy' else -1);self.state['seen_fill']=filled
-                self.event('fill_reconciliation',client_order_id=cid,status=order['status'],new_filled_qty=delta,fill_price=order.get('filled_avg_price'))
+                self.event('fill_reconciliation',client_order_id=cid,status=order['status'],new_filled_qty=delta,cumulative_filled_qty=filled,cumulative_avg_fill_price=order.get('filled_avg_price'),broker_submitted_at=order.get('submitted_at'))
                 atomic(self.statefile,self.state)
                 if order['status'] not in ['filled','canceled','expired','rejected']:raise SafetyError('Strategy order still pending; wait and reconcile')
         actual=sum(float(p['qty']) for p in positions if p['symbol']=='SVXY')
@@ -156,7 +166,7 @@ class Trader:
         limit=round(sig['reference_price']*1.10,2)
         target=math.floor(sleeve*sig['target_weight']/limit)
         if abs(qty-round(qty))>1e-7:raise SafetyError('Fractional residual cannot use opening auction')
-        delta=target-int(round(qty));side='buy' if delta>0 else 'sell';size=abs(delta)
+        delta=target-int(round(qty));validate_liquidity(abs(delta)*limit,sig['SVXY_ADV63_dollars']);side='buy' if delta>0 else 'sell';size=abs(delta)
         if delta>0 and size*limit*1.001>min(cash,available):raise SafetyError('Insufficient unborrowed resources')
         # Auction orders accepted after 19:00 prior evening or before 09:28 execution date.
         earliest=(opening-timedelta(days=1)).replace(hour=19,minute=0)
@@ -165,7 +175,7 @@ class Trader:
         cid='vrp-'+hashlib.sha256((day+'|hist_vrp').encode()).hexdigest()[:28]
         payload={'symbol':'SVXY','qty':str(size),'side':side,'type':'limit' if side=='buy' else 'market','time_in_force':'opg','client_order_id':cid}
         if side=='buy':payload['limit_price']=str(limit)
-        preview={'mode':'PREVIEW_ONLY','paper_endpoint_verified':True,**sig,'execution_session':opening.date().isoformat(),'eligible_window':eligible,'reference_sleeve':sleeve,'owned_qty':qty,'estimated_target_whole_shares':target,'order':payload if size else None,'orders_submitted':0,'operational_difference':'Whole-share LOO buys with 10% price ceiling: underinvestment/no-fill possible; MOO sells; not exact research fills.','cash_interest_assumed':0}
+        preview={'decision_timestamp':now.isoformat(),'reference_price_type':'Completed signal-session close, not arrival midquote','liquidity_guard_max_ADV_fraction':.01,'estimated_order_ADV_fraction':abs(delta)*limit/sig['SVXY_ADV63_dollars'],'mode':'PREVIEW_ONLY','paper_endpoint_verified':True,**sig,'execution_session':opening.date().isoformat(),'eligible_window':eligible,'reference_sleeve':sleeve,'owned_qty':qty,'estimated_target_whole_shares':target,'order':payload if size else None,'orders_submitted':0,'operational_difference':'Whole-share LOO buys with 10% price ceiling: underinvestment/no-fill possible; MOO sells; not exact research fills.','cash_interest_assumed':0}
         atomic(self.path/'latest_preview.json',preview);self.event('signal_account_preview',signal_date=day,target_weight=sig['target_weight'],sleeve_dollars=sleeve,owned_qty=qty,eligible_window=eligible)
         return preview
     def run(self,submit=False,authorization=None):
@@ -183,7 +193,7 @@ class Trader:
         finally:db.close()
         if self.b.get('/v2/orders:by_client_order_id',{'client_order_id':cid},missing_ok=True):raise SafetyError('Broker already knows this client ID')
         self.state.update(last_client_id=cid,seen_fill=0);atomic(self.statefile,self.state)
-        response=self.b.submit(order);self.event('paper_order_ack',client_order_id=cid,status=response.get('status'))
+        response=self.b.submit(order);self.event('paper_order_ack',client_order_id=cid,status=response.get('status'),broker_submitted_at=response.get('submitted_at'))
         p['mode']='PAPER_ORDER_ACKNOWLEDGED';p['orders_submitted']=1;return p
 
 def main():

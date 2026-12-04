@@ -1,0 +1,15 @@
+{
+  "orders_submitted": 0,
+  "POST_called": false,
+  "paper_only": true,
+  "liquidity_guard_added": true,
+  "authentication": "PASS",
+  "status": "PASS",
+  "signal_date": "2026-12-03",
+  "target_weight": 0.0,
+  "completed_SIP_data": true,
+  "same_date_VIX": true,
+  "ADV63_available": true,
+  "decision_timestamp_recorded": true,
+  "arrival_mid_not_falsely_claimed": true
+}

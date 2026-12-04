@@ -1,0 +1,50 @@
+[
+  {
+    "notebook": "00_environment_and_design.ipynb",
+    "executed_code_cells": 3,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "01_data_and_contract_audit.ipynb",
+    "executed_code_cells": 3,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "02_forecasts_and_signal_diagnostics.ipynb",
+    "executed_code_cells": 3,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "03_portfolio_backtest_and_selection.ipynb",
+    "executed_code_cells": 3,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "04_inference_and_multiple_testing.ipynb",
+    "executed_code_cells": 3,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "05_robustness_stress_and_capacity.ipynb",
+    "executed_code_cells": 3,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "06_paper_preview_and_final_audit.ipynb",
+    "executed_code_cells": 4,
+    "errors": 0,
+    "original_code_preserved": true
+  },
+  {
+    "notebook": "07_supplementary_analysis.ipynb",
+    "executed_code_cells": 5,
+    "errors": 0,
+    "original_code_preserved": true
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "orders_submitted": 0,
+  "actual_broker_fills": 0,
+  "quote_days": 21,
+  "complete_market_VWAP_days": 20,
+  "arrival_reference": "first valid SIP NBBO at/after09:30, delay<=5sec",
+  "IS": "signed average simulated execution minus arrival mid, / arrival mid",
+  "VS": "signed average simulated TWAP execution minus observed09:30\u201309:35 SIP bar-volume-weighted VWAP, / VWAP",
+  "immediate_VS": "not calculated: immediate parent has no meaningful five-minute execution interval",
+  "fill_model": "ask/bid crossing +2bps adverse buffer + original size/ADV square-root impact on each child, cap100bps",
+  "fees": "zero explicit fees illustrative assumption, not verified all-in fee schedule",
+  "limitations": [
+    "No order submission, auction queue, actual fills, depth or counterfactual price impact observed.",
+    "Quotes filtered positive/noncrossed/sizes only; condition codes not exhaustively interpreted.",
+    "Full child fills assumed even for sizes exceeding displayed liquidity or plausible participation.",
+    "New minute bars may contain revisions relative to frozen quote snapshots.",
+    "TWAP is execution diagnostic only; original next-open backtest and paper auction policy unchanged.",
+    "Market VWAP uses vendor eligible trades, not unfiltered tape reconstruction.",
+    "No capacity or superiority conclusion from simulated IS or VS.",
+    "March16,2020 stress window lacks complete five-minute bars/child quotes. Missing replay is disclosed, not imputed or evidence of liquidity."
+  ]
+}

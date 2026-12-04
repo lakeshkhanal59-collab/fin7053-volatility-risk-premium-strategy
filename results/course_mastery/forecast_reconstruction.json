@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "column": "hist_var",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "ewma_var",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "garch_var",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "hist_vrp",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "ewma_vrp",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "garch_vrp",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "rv5",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "rv63",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "svxy_vol63",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "adv63",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "horizon_sessions",
+      "max_abs_difference": 0.0,
+      "passed": true
+    },
+    {
+      "column": "realized_forward_var",
+      "max_abs_difference": 0.0,
+      "passed": true
+    }
+  ],
+  "monthly_GARCH_fits": 119,
+  "fallbacks": 2,
+  "original_sequential_source_used_unchanged": true,
+  "network_calls": 0,
+  "original_files_overwritten": 0,
+  "new_forecasting_specifications": 0,
+  "truncated_market_history_prefix_check": true,
+  "calendar_limitation": "Both reconstructions condition on the frozen exchange calendar. Historical as-of calendar revisions/publication times are not independently established.",
+  "scope": "Rebuild from frozen cleaned market, curve and exchange calendar; independent source-market reacquisition not claimed."
+}

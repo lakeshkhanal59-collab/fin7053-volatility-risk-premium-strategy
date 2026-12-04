@@ -1,0 +1,4 @@
+family,n_hypotheses,raw_p_lt_05,Bonferroni,BH,BY,role
+A,13,0,0,0,0,Original locked holdout tests; not supplementary selection
+B,13,0,0,0,0,Original locked holdout tests; not supplementary selection
+C,13,12,5,12,5,Original locked holdout tests; not supplementary selection

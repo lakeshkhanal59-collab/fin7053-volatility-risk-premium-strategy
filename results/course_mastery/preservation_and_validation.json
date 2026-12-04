@@ -1,0 +1,18 @@
+{
+  "original_files_hash_preserved": 56,
+  "all_original_results_preserved": true,
+  "all_original_presentation_files_preserved": true,
+  "original_seven_code_cell_sources_preserved": true,
+  "new_sections_appended_to": [
+    "06_paper_preview_and_final_audit.ipynb",
+    "07_supplementary_analysis.ipynb"
+  ],
+  "strategy_selection_changed": false,
+  "original_selected_model": "hist_vrp",
+  "new_Claude_strategy_added": false,
+  "STR035_role": "verified supplementary diagnostics only",
+  "tests_passed": 28,
+  "notebooks_executed": 8,
+  "paper_orders_submitted": 0,
+  "presentation_stage_started": false
+}

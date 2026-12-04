@@ -1,0 +1,50 @@
+[
+  {
+    "week": 1,
+    "source_name": "week1-complete (2)(1).pdf",
+    "pages": 47,
+    "sha256": "9894d4ecd3bda6f2196ac098c8e366cb27d7272badc7a5be224db5aaea417066",
+    "readable_pages": 47,
+    "reference_note": "PDF page numbers, not printed slide numbers; all supplied pages reviewed. Lecture files remain private course references, not redistributed."
+  },
+  {
+    "week": 2,
+    "source_name": "week2(2).pdf",
+    "pages": 36,
+    "sha256": "28e641ddce0690861916186686b10f858a4a63938f278635bce7c9f4a68320b1",
+    "readable_pages": 36,
+    "reference_note": "PDF page numbers, not printed slide numbers; all supplied pages reviewed. Lecture files remain private course references, not redistributed."
+  },
+  {
+    "week": 3,
+    "source_name": "week3(2).pdf",
+    "pages": 40,
+    "sha256": "e610ed4467aefde23936bb2e0e7ff0e0a56ea80699bbeb11ee737c2963b451cf",
+    "readable_pages": 40,
+    "reference_note": "PDF page numbers, not printed slide numbers; all supplied pages reviewed. Lecture files remain private course references, not redistributed."
+  },
+  {
+    "week": 4,
+    "source_name": "week4(3).pdf",
+    "pages": 32,
+    "sha256": "ae01607f524327d0c0520124911a9ecf2b2ac26ba0af1480d3d89cd8880d0c80",
+    "readable_pages": 32,
+    "reference_note": "PDF page numbers, not printed slide numbers; all supplied pages reviewed. Lecture files remain private course references, not redistributed."
+  },
+  {
+    "week": 5,
+    "source_name": "week5(1).pdf",
+    "pages": 46,
+    "sha256": "b4a3644507b811ed378ba3b14cf2a677d4f41bcb02f269c4bbdb2ad2ee7b8fde",
+    "readable_pages": 46,
+    "reference_note": "PDF page numbers, not printed slide numbers; all supplied pages reviewed. Lecture files remain private course references, not redistributed."
+  },
+  {
+    "week": "brief",
+    "source_name": "project_new (1)(2).pdf",
+    "pages": 2,
+    "sha256": "8a074d7aa3fc90048409dd0a99cb20747086fd4b7e1751e0d84c21f3d05a4d48",
+    "readable_pages": 2,
+    "reference_note": "PDF page numbers, not printed slide numbers; all supplied pages reviewed. Lecture files remain private course references, not redistributed."
+  }
+]

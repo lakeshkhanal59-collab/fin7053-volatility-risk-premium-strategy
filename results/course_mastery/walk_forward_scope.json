@@ -1,0 +1,15 @@
+{
+  "holdout_used": false,
+  "rule_selection_performed": false,
+  "optimization_performed": false,
+  "new_strategy_created": false,
+  "original_full_selection_WFO_existed": false,
+  "procedures": "12month train,3month test; rolling3month step; anchored growing train; standard15month step",
+  "successful_window": "positive net mean excess return over original cash proxy, tolerance1e-12",
+  "WFE": "ratio of excess Sharpe, NA if IS<=0; positiveIS<0.10 flagged; report mean and median with denominator counts",
+  "fold_independence": "Not assumed; market and training dependence remain",
+  "comparison_warning": "Anchored and rolling OOS windows identical because rules never reselected. Training statistics and WFE differ only.",
+  "scope_limitation": "Demonstrates repeated sequential evaluation of fixed specifications. Does not claim the lecture optimize-then-test parameter search was conducted.",
+  "contamination": "All history already examined; original hist_vrp choice used2023\u20132024validation, later than many diagnostic windows. OOS means chronologically after the paired training window, not selection-unbiased fresh evidence.",
+  "parameters": "All gate/window/sizing constants unchanged. GARCH parameter stability summarized from original log."
+}
