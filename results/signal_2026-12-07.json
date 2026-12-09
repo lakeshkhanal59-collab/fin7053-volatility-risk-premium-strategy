@@ -1,0 +1,32 @@
+{
+  "signal_date": "2026-12-07",
+  "target_session": "2026-12-08",
+  "model": "hist_vrp",
+  "evidence_provenance": "User executed the read-only retrieval on their Mac and supplied the successful console output in chat. Agent did not independently reacquire these inputs.",
+  "sources": {
+    "SPY": "Alpaca SIP raw daily bars plus corporate actions; all-adjusted return cross-check",
+    "VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "calendar": "Alpaca exchange calendar"
+  },
+  "return_count": 21,
+  "return_window_start": "2026-11-06",
+  "return_window_end": "2026-12-07",
+  "mean_daily_log_return": -0.0007767813663761395,
+  "sum_squared_deviations": 0.0058467280003801445,
+  "sample_variance_denominator": 20,
+  "daily_log_return_sample_variance": 0.0002923364000190072,
+  "horizon_end": "2027-01-06",
+  "horizon_sessions": 20,
+  "annualization_multiplier": 243.33333333333334,
+  "annualized_forecast_variance": 0.07113519067129176,
+  "annualized_forecast_volatility_decimal": 0.2667118120205623,
+  "official_cboe_vix_close": 23.26,
+  "implied_variance": 0.054102760000000014,
+  "expected_vrp": -0.017032430671291746,
+  "entry_signal": "OFF",
+  "target_svxy_allocation_percent": 0,
+  "max_total_return_crosscheck_discrepancy": 0.0,
+  "orders_submitted": 0,
+  "research_methodology_changed": false,
+  "note": "Prospective signal demonstration only; not a fill, performance observation, or extension of the frozen historical test."
+}

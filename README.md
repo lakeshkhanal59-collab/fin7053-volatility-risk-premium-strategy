@@ -48,6 +48,10 @@ Install the Ken French original daily factor files in data/external before noteb
 
 Notebook order: 00 environment/design; 01 data/contracts; 02 forecasts; 03 backtest/selection verification; 04 inference; 05 robustness/stress/capacity; 06 preserved historical preview/final audit; 07 retrospective supplementary analyses. Original seven code cells are retained. Source and figure paths are relative to repository root. Keep code, research lock, aggregate results and documentation together. Do not rerun selection to improve the reported outcome.
 
+## December 7 signal demonstration
+
+Completed December 7 inputs produced a negative expected VRP of −0.0170324307: forecast volatility 26.6712% versus VIX 23.26. The unchanged selected rule targets **0% SVXY for December 8**. The successful retrieval was executed by the user locally; no order was submitted. See [calculations and reproduction instructions](research/SIGNAL_2026-12-07.md) and [aggregate evidence](results/signal_2026-12-07.json). This is separate from the frozen historical test.
+
 ## Prospective paper demonstration
 ```bash
 python -m paper_trading.trader
