@@ -1,0 +1,15 @@
+{
+  "scope": "Submission preparation; no new research or orders",
+  "saved_headline_verification": "PASS",
+  "course_audit_integrity_verification": "PASS",
+  "synthetic_tests_passed": 28,
+  "test_environment": "Existing Anaconda Python with locally available supplementary dependency directory; no fresh isolated dependency installation",
+  "research_lock_and_engine_bytes": "PASS",
+  "december_7_signal_arithmetic": "PASS",
+  "all_historical_git_objects_scanned_for_saved_alpaca_credentials": 201,
+  "saved_alpaca_credentials_found": false,
+  "restricted_data_tracked": "data/README.md only",
+  "presentation": "Preserved December 3 deck, not rebuilt",
+  "independent_market_data_retrieval_performed": false,
+  "orders_submitted": 0
+}
